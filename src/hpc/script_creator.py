@@ -2,7 +2,7 @@
 HPC SLURM Script Creator - Wrapper for SLURM script generation
 """
 import logging
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional, List, Union
 from pathlib import Path
 from langchain.tools import tool
 
@@ -15,7 +15,7 @@ def create_slurm_script(
     working_dir: str,
     topology_file: str = "topol.top",
     input_structure: str = "system.gro",
-    simulation_phases: Optional[List[str]] = None,
+    simulation_phases: Optional[Union[List[str], str]] = None,
     partition: str = "gpu_p",
     cpus_per_task: int = 64,
     memory: str = "40G",
@@ -49,6 +49,10 @@ def create_slurm_script(
     try:
         # Import and invoke the tool from slurm_script_generator
         from src.hpc.slurm_script_generator import generate_slurm_script as gen_tool
+
+        # Coerce before pydantic validation (LLM may pass "production").
+        if not isinstance(simulation_phases, list) or not simulation_phases:
+            simulation_phases = ["minim", "nvt", "npt", "md"]
         
         # Use the tool's invoke method
         result = gen_tool.invoke({

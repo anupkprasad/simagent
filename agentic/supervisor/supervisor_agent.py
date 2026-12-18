@@ -1365,7 +1365,9 @@ class MDSupervisor:
                             "SUPERVISOR [multi-sim]: Per-sim cycle complete — "
                             "advancing multi-sim loop inline"
                         )
-                        return self._advance_multi_sim(state)
+                        return self._ensure_valid_next_node(
+                            self._advance_multi_sim(state)
+                        )
                     logger.info(
                         "SUPERVISOR [multi-sim]: Per-sim agents not complete on disk — "
                         "re-syncing agent index"
@@ -1439,6 +1441,11 @@ class MDSupervisor:
                         "returning to supervisor for phase transition"
                     )
                     state["plan_executed"] = False
+            # Retry-exhausted / failed-agent paths also return next_node=supervisor
+            # with plan_executed=False — resolve that here so LangGraph never sees
+            # an invalid self-route (fail-closed).
+            if state.get("next_node") in (None, "supervisor"):
+                return self._ensure_valid_next_node(state)
             return state
 
         # ── Fallback ──────────────────────────────────────────────────────
@@ -1863,6 +1870,45 @@ class MDSupervisor:
             return True
         # Multi-sim without local evidence: do not claim ownership.
         return False
+
+    def _ensure_sim_raw_pdb(
+        self,
+        state: MDState,
+        sim_pdb: Optional[str],
+        sim_working_dir: str,
+    ) -> Optional[str]:
+        """Copy the source PDB into the sim directory and set ``raw_pdb``.
+
+        The "already active — skip sim reset" path used to skip this copy, so
+        preprocess saw an empty PDB path when the goal omitted the filename.
+        """
+        if not sim_pdb:
+            return state.get("raw_pdb")
+        src = Path(sim_pdb)
+        if not src.is_file():
+            base = state.get("multi_sim_base_dir") or state.get("working_directory")
+            alt = Path(base) / src.name if base else None
+            if alt and alt.is_file():
+                src = alt
+            else:
+                logger.warning(
+                    "SUPERVISOR [multi-sim]: source PDB missing for raw_pdb bind: %s",
+                    sim_pdb,
+                )
+                return state.get("raw_pdb")
+        dest_dir = Path(sim_working_dir)
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / src.name
+        if not dest.exists() or dest.resolve() != src.resolve():
+            if not dest.exists():
+                shutil.copy2(src, dest)
+                logger.info("Copied PDB %s → %s", src, dest)
+        resolved = str(dest if dest.is_file() else src)
+        state["raw_pdb"] = resolved
+        # Local file is authoritative; drop UniProt stubs invented from the stem.
+        if Path(resolved).is_file():
+            state.pop("structure_request", None)
+        return resolved
 
     def _bind_sim_local_paths(self, state: MDState, working_dir: Optional[str] = None) -> None:
         """Point agent dirs at the active sim so topology/traj never bleed across labels."""
@@ -2391,6 +2437,61 @@ class MDSupervisor:
                         return self._ensure_valid_next_node(
                             self._advance_multi_sim(state), _depth=_depth + 1
                         )
+                    # Prep-only / analysis-only campaigns must never fall through
+                    # to HPC just because disk reconciliation lagged.
+                    from agentic.campaign.stage_tick import (
+                        preprocess_done_on_disk,
+                        setup_done_on_disk,
+                    )
+                    from agentic.multi_sim_progress import (
+                        _required_agents,
+                        mark_agent_status,
+                    )
+
+                    required = list(
+                        (state.get("multi_sim_progress") or {}).get("required_agents")
+                        or _required_agents(state)
+                        or []
+                    )
+                    if "hpc" not in required and "hpcjob" not in (
+                        state.get("agent_list") or []
+                    ):
+                        progress = state.get("multi_sim_progress") or {}
+                        label = progress.get("active_sim_label")
+                        wd = (
+                            ((progress.get("sims") or {}).get(label) or {}).get(
+                                "working_dir"
+                            )
+                            if label
+                            else None
+                        ) or state.get("working_directory")
+                        if label and wd:
+                            if "preprocessing" in required and preprocess_done_on_disk(
+                                wd
+                            ):
+                                mark_agent_status(
+                                    state, label, "preprocessing", "done"
+                                )
+                            if "simsetup" in required and setup_done_on_disk(wd):
+                                mark_agent_status(state, label, "simsetup", "done")
+                        if self._per_sim_cycle_complete(state):
+                            logger.info(
+                                "SUPERVISOR: requested pipeline has no HPC stage — "
+                                "advancing without routing to HPC"
+                            )
+                            return self._ensure_valid_next_node(
+                                self._advance_multi_sim(state), _depth=_depth + 1
+                            )
+                        # Still incomplete, but HPC is not part of this run —
+                        # re-enter field assignment instead of inventing an HPC hop.
+                        logger.warning(
+                            "SUPERVISOR: pipeline has no HPC stage and sim is still "
+                            "incomplete — re-entering field assignment (not HPC)"
+                        )
+                        state["plan_executed"] = False
+                        return self._route_active_sim_pipeline(
+                            state, _depth=_depth + 1
+                        )
                     max_attempts = (
                         3
                         if state.get("subtask_type") == "hpc_only"
@@ -2445,6 +2546,16 @@ class MDSupervisor:
                     "combined analysis (via next_node resolve)"
                 )
                 return self._setup_combined_analysis(state)
+            # Failed / fully-reconciled sims (e.g. preprocess retries exhausted)
+            # arrive here with plan_executed=False — advance instead of looping
+            # field assignment until the recursion guard trips.
+            if (
+                state.get("multi_sim_phase") == "executing_sims"
+                and self._per_sim_cycle_complete(state)
+            ):
+                return self._ensure_valid_next_node(
+                    self._advance_multi_sim(state), _depth=_depth + 1
+                )
             return self._route_active_sim_pipeline(state, _depth=_depth)
         return state
 
@@ -2609,6 +2720,8 @@ class MDSupervisor:
                 state["reporter_retry_count"] = 0
                 self._clear_stale_cross_sim_artifacts(state)
                 self._bind_sim_local_paths(state, target_wd)
+                if not post_sim_subtask:
+                    self._ensure_sim_raw_pdb(state, sim_pdb, target_wd)
                 self._apply_post_hpc_resume_shortcuts(state)
                 if not self._per_sim_cycle_complete(state):
                     state["plan_executed"] = False
@@ -2623,7 +2736,9 @@ class MDSupervisor:
             state["user_goal"] = (
                 sim_info.get("analysis_prompt") or sim_info.get("prompt") or state.get("user_goal", "")
             )
-            if sim_pdb and Path(sim_pdb).is_file():
+            if not post_sim_subtask:
+                self._ensure_sim_raw_pdb(state, sim_pdb, target_wd)
+            elif sim_pdb and Path(sim_pdb).is_file():
                 state["raw_pdb"] = sim_pdb
             state["next_node"] = "input_validation"
             return state
@@ -2775,24 +2890,7 @@ class MDSupervisor:
         pdb_name = Path(sim_pdb).name if sim_pdb else ""
         resolved_pdb = sim_pdb
         if sim_pdb and not post_sim_subtask:
-            dest = Path(sim_working_dir) / pdb_name
-            if os.path.isfile(sim_pdb):
-                if not dest.exists():
-                    Path(sim_working_dir).mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(sim_pdb, dest)
-                    logger.info(f"Copied PDB {sim_pdb} → {dest}")
-                resolved_pdb = str(dest)
-            else:
-                # Try shared copy at multi-sim base directory
-                base_dir = state.get("multi_sim_base_dir") or state.get("working_directory")
-                base_candidate = Path(base_dir) / pdb_name
-                if base_candidate.is_file():
-                    Path(sim_working_dir).mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(base_candidate, dest)
-                    resolved_pdb = str(dest)
-                    logger.info(f"Copied shared PDB {base_candidate} → {dest}")
-
-            state["raw_pdb"] = resolved_pdb if os.path.isfile(resolved_pdb) else None
+            resolved_pdb = self._ensure_sim_raw_pdb(state, sim_pdb, sim_working_dir) or sim_pdb
             state["user_goal"] = sim_goal.replace(sim_pdb, pdb_name)
         elif post_sim_subtask:
             # Analysis/reporter-only: trajectory lives in hpc/; keep full analysis goal.
@@ -2810,17 +2908,20 @@ class MDSupervisor:
 
         self._apply_post_hpc_resume_shortcuts(state)
 
-        # Propagate per-structure download metadata for preprocess agent
+        # Propagate per-structure download metadata for preprocess agent.
+        # Only invent a UniProt acquisition request when there is no local PDB.
         structure_requests = state.get("structure_requests") or {}
         uid_key = Path(sim_pdb).stem.lower() if sim_pdb else ""
         if uid_key in structure_requests:
             state["structure_request"] = structure_requests[uid_key]
+        elif state.get("raw_pdb") and os.path.isfile(str(state.get("raw_pdb"))):
+            state.pop("structure_request", None)
         elif state.get("structure_request"):
             pass  # keep master-level request
         elif uid_key:
             state["structure_request"] = {
                 "uniprot_id": uid_key.upper(),
-                "needs_download": not bool(state.get("raw_pdb")),
+                "needs_download": True,
                 "structure_source": "auto",
             }
 
@@ -2975,6 +3076,10 @@ class MDSupervisor:
         # Save snapshot of completed sim
         self._save_sim_state(state, current_idx)
 
+        from agentic.campaign.stage_tick import (
+            preprocess_done_on_disk,
+            setup_done_on_disk,
+        )
         from agentic.multi_sim_progress import (
             _sim_all_agents_done,
             ensure_multi_sim_progress,
@@ -2989,7 +3094,11 @@ class MDSupervisor:
             rec = (progress.get("sims") or {}).get(finished_label) or {}
             wd = rec.get("working_dir") or ""
             for agent in progress.get("required_agents") or []:
-                if agent == "analysis" and wd and per_sim_analysis_done_on_disk(wd):
+                if agent == "preprocessing" and wd and preprocess_done_on_disk(wd):
+                    mark_agent_status(state, finished_label, agent, "done")
+                elif agent == "simsetup" and wd and setup_done_on_disk(wd):
+                    mark_agent_status(state, finished_label, agent, "done")
+                elif agent == "analysis" and wd and per_sim_analysis_done_on_disk(wd):
                     mark_agent_status(state, finished_label, agent, "done")
                 elif agent == "reporter" and wd and per_sim_reporter_done_on_disk(wd):
                     mark_agent_status(state, finished_label, agent, "done")
@@ -4466,7 +4575,12 @@ class MDSupervisor:
                 state["errors"].append(
                     "Preprocessing failed after 3 retries — marking failed (not skip-ahead)"
                 )
-                sim_label = state.get("current_sim_label") or "unknown"
+                progress = state.get("multi_sim_progress") or {}
+                sim_label = (
+                    state.get("current_sim_label")
+                    or progress.get("active_sim_label")
+                    or "unknown"
+                )
                 try:
                     from agentic.multi_sim_progress import mark_agent_status
 

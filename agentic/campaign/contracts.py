@@ -123,6 +123,10 @@ def required_metric_files_missing(
         # pseudo_apo_holo contains "holo" and must not make every apo run
         # look ligand-bound.
         holo = is_holo_simulation(wd.name, wd.name)
+        if not holo:
+            from src.analysis.glycan_pose import find_glycan_resname
+
+            holo = bool(find_glycan_resname(str(wd)))
     except Exception:
         holo = True
 

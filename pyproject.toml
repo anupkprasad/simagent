@@ -60,7 +60,8 @@ include-package-data = true
 
 [tool.setuptools.packages.find]
 include = ["agentic*", "src*"]
-exclude = ["tests*"]
+# web/ is the separate browser interface and is not part of the SimAgent package.
+exclude = ["tests*", "web*"]
 
 [tool.setuptools.package-data]
 agentic = ["**/*.yaml", "**/*.yml", "**/*.md", "**/*.json"]

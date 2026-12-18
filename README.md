@@ -59,9 +59,8 @@ conda activate SimAgentEnv
 pip install -e .
 ```
 
-Cloning the default branch (`main`) is enough for normal use. The manuscript /
-Code Ocean freeze lives on branch `SimAgent_v1.0` (`git clone -b SimAgent_v1.0 …`)
-and is optional unless you need that peer-review packaging.
+Clone the default branch, `main`. That is the branch published on GitHub:
+`git clone https://github.com/anupkprasad/simagent.git`.
 
 Conda places `SimAgentEnv` in its default envs directory (no custom `--prefix`).
 Activate it before running SimAgent or use the example launchers, which resolve

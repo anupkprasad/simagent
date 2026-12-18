@@ -216,8 +216,12 @@ def _analyze_pdb_if_available(
     if pdb_list != state.get("pdb_list"):
         state["pdb_list"] = pdb_list
     multi_sim_phase = state.get("multi_sim_phase")
+    # Campaign mode always sets is_multi_simulation (including N=1). Master
+    # planning must analyze every entry in pdb_list even when there is only one
+    # structure — otherwise goals that omit the filename never resolve a PDB.
     is_multi_sim_master_planning = (
-        len(pdb_list) > 1
+        bool(pdb_list)
+        and bool(state.get("is_multi_simulation"))
         and not _is_per_sim_execution(state)
     )
     
@@ -283,6 +287,11 @@ def _analyze_pdb_if_available(
             state["raw_pdb"] = pdb_analyses[0]["pdb_file"]
             # Store all analyses for multi-sim planning
             state["all_pdb_analyses"] = pdb_analyses
+            state["errors"] = [
+                err
+                for err in (state.get("errors") or [])
+                if "PDB analysis not found" not in str(err)
+            ]
             logger.info(
                 f"INPUT_VALIDATION [MULTI-SIM MASTER]: Successfully analyzed "
                 f"{len(pdb_analyses)} PDB files for planning"
@@ -438,8 +447,18 @@ def _validate_pdb_based_task(
     
     analysis = state.get("pdb_analysis")
     structure_request = state.get("structure_request")
-    if not analysis:
+    pdb_path = state.get("raw_pdb") or _resolve_current_pdb_path(
+        state, user_goal, working_directory
+    )
+    if pdb_path and os.path.isfile(pdb_path):
+        state["raw_pdb"] = pdb_path
+        # On-disk PDB is authoritative — drop acquisition stubs invented from a
+        # filename stem (e.g. 01_pmvk_design → UniProt "01_PMVK_DESIGN").
         if structure_request:
+            state.pop("structure_request", None)
+            structure_request = None
+    if not analysis:
+        if structure_request and not (pdb_path and os.path.isfile(str(pdb_path))):
             state["warnings"].append(
                 "PDB not available yet — preprocessing will download structure from database"
             )
@@ -454,7 +473,6 @@ def _validate_pdb_based_task(
             )
             return state
 
-    pdb_path = state.get("raw_pdb")
     if not pdb_path and structure_request:
         logger.info(
             "INPUT_VALIDATION: Deferring PDB path resolution to preprocessing "
@@ -768,7 +786,7 @@ def _validate_multi_agent_inputs(
         is_multi_sim_master = (
             bool(state.get("is_multi_simulation"))
             and not _is_per_sim_execution(state)
-            and len(state.get("pdb_list") or []) > 1
+            and bool(state.get("pdb_list") or [])
         )
         if is_multi_sim_master:
             logger.info(

@@ -27,6 +27,7 @@ SELECTION_PARAM_KEYS = (
     "align_selection",
     "ligand_selection",
     "protein_selection",
+    "receptor_selection",
     "query_selection",
     "neighbor_selection",
 )

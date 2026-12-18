@@ -2538,8 +2538,23 @@ def main(argv=None):
         print(f"\n{format_run_summary_terminal(run_summary)}", flush=True)
 
         counts = run_summary.get("counts", {})
-        n_fail = counts.get("failed", 0)
-        return 0 if n_fail == 0 else 1
+        n_fail = int(counts.get("failed", 0) or 0)
+        n_success = int(counts.get("completed_success", 0) or 0)
+        n_skipped = int(counts.get("skipped", 0) or 0)
+        n_total = int(counts.get("total_simulations", 0) or 0)
+        global_errors = [e for e in (run_summary.get("errors") or []) if e]
+        # Incomplete campaigns (0 success with leftover errors / fail-closed
+        # routing) must not look like a clean exit — the web runner keys off
+        # this status code. Sticky non-fatal errors (e.g. a preprocess retry
+        # message that remained after a later success) must not flip a
+        # campaign that already recorded successful simulations.
+        if n_fail > 0:
+            return 1
+        if global_errors and n_success == 0:
+            return 1
+        if n_total > 0 and n_success == 0 and n_skipped == 0:
+            return 1
+        return 0
 
     except KeyboardInterrupt:
         print("\nWorkflow interrupted by user")

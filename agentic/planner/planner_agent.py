@@ -122,7 +122,8 @@ def _goal_requests_combined_analysis(goal: str, agent_list: List[str], subtask_t
         return False
 
     positive_patterns = [
-        r"\bcombined\s+(?:html\s+)?(?:analysis|report|comparison)\b",
+        r"\bcombined\s+(?:html\s+)?(?:analysis|report|comparison|scatter|plot|figure)\b",
+        r"\ball\s+(?:six|\d+|the)\s+(?:simulations|trajectories)\b",
         r"\bcomparison\s+table\b",
         r"\bcross[-\s]?simulation\b",
         r"\bcomparative\s+(analysis|report|study|plots?)\b",
@@ -489,6 +490,20 @@ def _build_combined_analysis_plan_fallback(
             "from per-simulation outputs, then cluster with hierarchical clustering "
             "(Ward linkage, default) on the z-score matrix. Plot clusters labeled with "
             "protein names using the id:name map from the user goal."
+        )
+    if original and re.search(r"mm[-\s]?gbsa|mm[-\s]?pbsa|gmx_mmpbsa", original, re.IGNORECASE):
+        parts.append(
+            "Run plot_mmgbsa_comparison so analysis/mmgbsa_comparison.png compares "
+            "MM-GBSA binding free energies (DELTA TOTAL, kcal/mol) across all "
+            "simulations, and include that figure in the combined HTML report."
+        )
+    if original and re.search(r"dihedral|glycan|xylan|xylose", original, re.IGNORECASE):
+        parts.append(
+            "Run plot_glycan_pose_comparison so analysis/com_vs_dihedral.png shows "
+            "every simulation's whole-protein to glycan COM distance against the "
+            "signed principal-axis dihedral. Include that figure in the combined "
+            "HTML report, and state that this length reports pose stability rather "
+            "than a converged binding free energy."
         )
     if original and re.search(
         r"overlay|compare|across simulations|cross[-\s]?sim",

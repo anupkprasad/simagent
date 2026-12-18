@@ -77,6 +77,9 @@ _COMMON_LIGAND_NAMES: Tuple[str, ...] = (
     "ANP",
     "CNP",
     "LIG",
+    "Xyl",
+    "XYP",
+    "XYL",
 )
 
 
@@ -383,10 +386,28 @@ def _wrap_trajectory_impl(
             err4[-400:] if err4 else "",
         )
 
+    # Multi-chain complexes (e.g., antibody H+L) and protein+ligand complexes
+    # can still have chains/ligands split across periodic images after single-pass
+    # ``trjconv -pbc mol -center``. Re-image protein fragments and ligand onto
+    # the primary protein fragment in-place while keeping all System atoms.
+    try:
+        _reimage_complex_in_place(tpr_path, out_path, ligand_name=ligand_name)
+    except Exception as exc:
+        logger.warning("wrap_trajectory: complex re-imaging post-pass skipped: %s", exc)
+
+    wrapped_pdb: Optional[Path] = None
+    try:
+        wrapped_pdb = _write_mapped_pdb_for_trajectory(
+            tpr_path, out_path, work=work, ligand_name=ligand_name
+        )
+    except Exception as exc:
+        logger.warning("wrap_trajectory: mapped PDB export skipped: %s", exc)
+
     logger.info("wrap_trajectory: done → %s", out_path)
     result: Dict[str, Any] = {
         "success": True,
         "wrapped_trajectory": str(out_path),
+        "wrapped_pdb": str(wrapped_pdb) if wrapped_pdb else None,
         "centering_group": center_label,
         "output_group": "System",
         "skipped": False,
@@ -413,6 +434,150 @@ def _wrap_trajectory_impl(
         pass
 
     return result
+
+
+def _reimage_complex_in_place(
+    tpr_path: Path,
+    xtc_path: Path,
+    ligand_name: Optional[str] = None,
+) -> None:
+    """Keep multi-chain protein fragments and bound ligand in one periodic image.
+
+    Single-pass ``gmx trjconv -pbc mol -center`` can place separate protein
+    chains (e.g., antibody H and L) or a bound ligand/glycan in adjacent
+    periodic images. This post-pass unwraps each protein fragment, shifts
+    secondary protein fragments to the minimum-image position nearest the
+    largest fragment, and shifts any bound ligand onto the assembled protein's
+    center of mass while preserving all System atoms in ``xtc_path``.
+    """
+    import numpy as np
+    import MDAnalysis as mda
+    from MDAnalysis.lib.distances import minimize_vectors
+
+    u = mda.Universe(str(tpr_path), str(xtc_path))
+    protein = u.select_atoms("protein")
+    if protein.n_atoms == 0:
+        return
+
+    fragments = [u.atoms[frag.indices] for frag in protein.fragments]
+    ligand = None
+    if ligand_name:
+        cand = u.select_atoms(f"resname {ligand_name}")
+        if cand.n_atoms > 0:
+            ligand = cand
+
+    # Nothing to re-image if single-chain apo protein
+    if len(fragments) <= 1 and ligand is None:
+        return
+
+    ref_idx = max(range(len(fragments)), key=lambda i: len(fragments[i]))
+    tmp_path = xtc_path.with_suffix(".reimage_tmp.xtc")
+
+    def _shift_group(group, origin: np.ndarray, box: np.ndarray) -> None:
+        try:
+            group.unwrap()
+        except Exception:
+            pass
+        delta = group.center_of_mass() - origin
+        imaged = np.asarray(minimize_vectors(np.asarray(delta, dtype=np.float32).reshape(1, 3), box)).reshape(3)
+        shift = imaged - delta
+        if float(np.linalg.norm(shift)) > 1e-5:
+            group.positions = group.positions + shift
+
+    with mda.Writer(str(tmp_path), u.atoms.n_atoms) as writer:
+        for ts in u.trajectory:
+            box = ts.dimensions
+            if box is not None and np.all(box[:3] > 0):
+                for grp in fragments:
+                    try:
+                        grp.unwrap()
+                    except Exception:
+                        pass
+                origin = fragments[ref_idx].center_of_mass()
+                for idx, grp in enumerate(fragments):
+                    if idx != ref_idx:
+                        _shift_group(grp, origin, box)
+                if ligand is not None:
+                    _shift_group(ligand, protein.center_of_mass(), box)
+            writer.write(u.atoms)
+
+    if tmp_path.is_file() and tmp_path.stat().st_size > 0:
+        tmp_path.replace(xtc_path)
+    elif tmp_path.is_file():
+        tmp_path.unlink(missing_ok=True)
+
+
+def _find_chain_residue_map(work: Path) -> Optional[Path]:
+    """Locate ``chain_residue_map.json`` in *work* or sibling ``simsetup/``."""
+    for cand in (
+        work / "chain_residue_map.json",
+        work / "simsetup" / "chain_residue_map.json",
+        work.parent / "simsetup" / "chain_residue_map.json",
+        work.parent / "chain_residue_map.json",
+    ):
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _write_mapped_pdb_for_trajectory(
+    topology_path: Path,
+    xtc_path: Path,
+    *,
+    work: Optional[Path] = None,
+    ligand_name: Optional[str] = None,
+    chain_map_path: Optional[Path] = None,
+) -> Path:
+    """Write ``<xtc_stem>.pdb`` preserving exact GROMACS atom order and restoring chain IDs + PDB resids.
+
+    Uses ``chain_residue_map.json`` (when available) to restore original protein
+    chain IDs (e.g., ``H``, ``L``, ``A``, ``B``) and PDB residue numbers onto
+    frame 0 of *xtc_path*, and assigns any non-solvent ligand/glycan residue
+    (e.g., ``Xyl``) to chain ``X``. Atom order is never changed, so loading
+    ``vmd <stem>.pdb <stem>.xtc`` has zero stretched bonds.
+    """
+    import json
+    import MDAnalysis as mda
+
+    base_dir = work or xtc_path.parent
+    cmap_file = chain_map_path or _find_chain_residue_map(base_dir)
+
+    u = mda.Universe(str(topology_path), str(xtc_path))
+    u.trajectory[0]
+
+    # Initialize chainIDs blank (so solvent/ions don't falsely take a protein chain)
+    if not hasattr(u.atoms, "chainIDs"):
+        u.add_TopologyAttr("chainID", [""] * u.atoms.n_atoms)
+    else:
+        u.atoms.chainIDs = [""] * u.atoms.n_atoms
+
+    if cmap_file and cmap_file.is_file():
+        cmap = json.loads(cmap_file.read_text(encoding="utf-8"))
+        for ch, info in cmap.get("chains", {}).items():
+            for ri, pid in zip(
+                info.get("traj_resindices", []),
+                info.get("pdb_resids", []),
+            ):
+                if 0 <= int(ri) < len(u.residues):
+                    res = u.residues[int(ri)]
+                    res.atoms.chainIDs = str(ch)
+                    res.resid = int(pid)
+
+    # Assign bound ligand/glycan to chain X
+    solvent_ions = {"SOL", "HOH", "WAT", "TIP3", "SPC", "NA", "CL", "K", "MG", "CA", "ZN"}
+    if ligand_name:
+        lig = u.select_atoms(f"resname {ligand_name}")
+        if lig.n_atoms > 0:
+            lig.chainIDs = "X"
+    else:
+        for res in u.residues:
+            rn = str(res.resname).strip().upper()
+            if not res.atoms.chainIDs[0] and rn not in solvent_ions:
+                res.atoms.chainIDs = "X"
+
+    out_pdb = xtc_path.with_suffix(".pdb")
+    u.atoms.write(str(out_pdb))
+    return out_pdb
 
 
 @tool

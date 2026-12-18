@@ -3274,6 +3274,19 @@ def generate_combined_html_report(
     """
     Path(working_dir).mkdir(parents=True, exist_ok=True)
     output_path = str(Path(working_dir) / output_file)
+    for extra_name in ("com_vs_dihedral.png", "mmgbsa_comparison.png"):
+        extra_plot = Path(working_dir) / "analysis" / extra_name
+        if not extra_plot.is_file():
+            extra_plot = Path(working_dir) / extra_name
+        if extra_plot.is_file():
+            extra_str = str(extra_plot.resolve())
+            already = {
+                str(Path(p).resolve())
+                for p in (overlay_plots or [])
+                if p and Path(p).exists()
+            }
+            if extra_str not in already:
+                overlay_plots = [extra_str, *list(overlay_plots or [])]
 
     # ---- Build label → protein name map from user_goal + protein_name ------
     raw_labels = [Path(d).name for d in sim_dirs]
@@ -3300,6 +3313,20 @@ def generate_combined_html_report(
 
     if report_plan and getattr(report_plan, "included_overlay_plots", None):
         overlay_plots = list(report_plan.included_overlay_plots)
+    # The pose scatter is the combined glycan result. Keep it even when the
+    # figure plan keeps only the per-simulation pocket and DCCM panels.
+    pose_again = Path(working_dir) / "analysis" / "com_vs_dihedral.png"
+    if not pose_again.is_file():
+        pose_again = Path(working_dir) / "com_vs_dihedral.png"
+    if pose_again.is_file():
+        pose_str = str(pose_again.resolve())
+        already = {
+            str(Path(p).resolve())
+            for p in (overlay_plots or [])
+            if p and Path(p).exists()
+        }
+        if pose_str not in already:
+            overlay_plots = [pose_str, *list(overlay_plots or [])]
 
     report_headline = (
         report_plan.headline

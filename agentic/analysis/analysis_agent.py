@@ -5126,12 +5126,22 @@ Return ONLY JSON:
         )
         known_ligands = ["ATP", "ADP", "AMP", "GTP", "GDP", "NAD", "FAD", "FMN", "LIG", "INH"]
         for lig in known_ligands:
-            if lig in user_goal.upper():
+            if re.search(rf"\b{lig}\b", user_goal, re.IGNORECASE):
                 return lig
         match = re.search(r'\bresname\s+([A-Z0-9]{1,5})\b', user_goal, re.IGNORECASE)
         if match:
             return match.group(1).upper()
 
+        from src.analysis.glycan_pose import find_glycan_resname
+
+        for raw in (
+            state.get("working_directory"),
+            getattr(agent_input, "working_directory", None),
+            getattr(agent_input, "topology_file", None),
+        ):
+            found = find_glycan_resname(str(Path(str(raw)).parent if raw and Path(str(raw)).suffix else (raw or "")))
+            if found:
+                return found
         return "LIG"
 
     def _resolve_sim_label(self, state: MDState) -> str:
@@ -5294,6 +5304,11 @@ Return ONLY JSON:
         wd_name = Path(state.get("working_directory") or "").name
         if wd_name and wd_name != label and label_is_holo(wd_name):
             return True
+        from src.analysis.glycan_pose import find_glycan_resname
+
+        wd = state.get("working_directory") or ""
+        if find_glycan_resname(wd):
+            return True
         return False
 
     @staticmethod
@@ -5310,6 +5325,7 @@ Return ONLY JSON:
             "calculate_pocket_rmsf",
             "calculate_ligand_rmsf",
             "calculate_ligand_rmsd",
+            "calculate_glycan_pose",
         }:
             return True
         if tool != "calculate_com_distance":
@@ -5317,6 +5333,37 @@ Return ONLY JSON:
         params = getattr(step, "tool_params", None) or {}
         sel = str(params.get("selection2") or params.get("ligand_selection") or "")
         return (not sel) or "resname" in sel.lower()
+
+    @staticmethod
+    def _apply_bound_ligand_resname(step: Any, state: MDState, agent_input: AnalysisAgentInput) -> None:
+        """Point a ligand selection at the glycan residue stored in the structure."""
+        from src.analysis.glycan_pose import GLYCAN_RESNAMES, find_glycan_resname
+
+        wd = state.get("working_directory") or ""
+        name = find_glycan_resname(wd)
+        if not name:
+            return
+        params = getattr(step, "tool_params", None)
+        if not isinstance(params, dict):
+            return
+        placeholders = {
+            "LIG", "INH", "ATP", "ADP", "AMP", "GTP", "GDP", "NAD", "FAD", "FMN",
+        } | set(GLYCAN_RESNAMES)
+
+        def _replace(value: str) -> str:
+            def repl(match: re.Match) -> str:
+                token = match.group(2)
+                if token.upper() in placeholders and token.upper() != name.upper():
+                    return match.group(1) + name
+                return match.group(0)
+            return re.sub(r"(resname\s+)([A-Za-z0-9]+)", repl, value, count=1)
+
+        for key in ("selection2", "ligand_selection", "selection"):
+            raw = params.get(key)
+            if isinstance(raw, str) and "resname" in raw.lower():
+                params[key] = _replace(raw)
+        if not params.get("ligand_resname"):
+            params["ligand_resname"] = name
 
     def _retarget_dssp_plot_inputs(self, tool_params: Dict[str, Any], analysis_dir: str):
         """Point a DSSP plot at the files ``analyze_secondary_structure`` writes.
@@ -5802,6 +5849,48 @@ Return ONLY JSON:
                 logger.info(
                     "_inject_mandatory_steps: injected calculate_com_distance — "
                     f"COM mode={com_mode}"
+                )
+
+        # --- Bound glycan pose: whole-protein COM and signed axis dihedral ---
+        existing_tools = {s.get("tool_name", "") for s in steps}
+        wants_glycan_pose = any(
+            token in user_goal_lower
+            for token in ("dihedral", "principal ax", "signed twist", "glycan", "xylan", "xylose")
+        )
+        if "calculate_glycan_pose" not in existing_tools and wants_glycan_pose:
+            from src.analysis.glycan_pose import find_glycan_resname
+
+            wd = state.get("working_directory") or ""
+            glycan = find_glycan_resname(wd)
+            if glycan:
+                topo_file = (
+                    Path(agent_input.topology_file).name
+                    if agent_input.topology_file else "md.tpr"
+                )
+                traj_file = (
+                    Path(agent_input.trajectory_file).name
+                    if agent_input.trajectory_file else "md.xtc"
+                )
+                steps.append({
+                    "name": "Calculate glycan pose",
+                    "description": (
+                        f"COM distance from the whole protein to {glycan} and the "
+                        "signed twist of their first principal axes."
+                    ),
+                    "tool_name": "calculate_glycan_pose",
+                    "tool_params": {
+                        "topology_file": topo_file,
+                        "trajectory_file": traj_file,
+                        "ligand_resname": glycan,
+                        "output_file": "com_dihedral.csv",
+                    },
+                    "reason": "The goal asks for the bound glycan COM distance and signed dihedral.",
+                })
+                plan_dict["steps"] = steps
+                logger.info(
+                    "_inject_mandatory_steps: injected calculate_glycan_pose "
+                    "(ligand_resname=%s)",
+                    glycan,
                 )
 
         # --- DCCM --- only when the per-simulation goal explicitly requests it
@@ -7660,7 +7749,8 @@ Return JSON with: reasoning, overview, steps (name, description, tool_name, tool
                     )
                     execution_log.append(f"\n⚠ {skip_msg}")
                     continue
-                
+                self._apply_bound_ligand_resname(step, state, agent_input)
+
                 # Log step start
                 log_agent_action("analysis", f"Executing step {i+1}/{len(plan.steps)}", {
                     "step": step.name,

@@ -190,6 +190,10 @@ class MDState(TypedDict):
     # ── Multi-Simulation Mode ─────────────────────────────────────────────
     is_multi_simulation: Optional[bool]          # True when running multiple PDBs
     multi_sim_phase: Optional[str]               # "planning" | "pre_combined" | "hpc_pool" | "executing_sims" | "combined_analysis"/"post_combined" | "combined_reporter" | None
+    # Authoritative per-sim agent status. Must be declared: LangGraph drops
+    # undeclared keys between nodes and from invoke(), which made prep/setup-only
+    # runs look like 0 successes in run_summary / CLI exit codes.
+    multi_sim_progress: Optional[Dict[str, Any]]
     pdb_list: Optional[List[str]]                # Original PDB file paths from CLI / goal extraction
     sim_prompts: Optional[List[Dict[str, Any]]]  # Per-sim prompts from master planner [{prompt, pdb, label, working_dir}, ...]
     run_combined_analysis: Optional[bool]        # Legacy alias for run_post_combined (post per-sim loop)
@@ -204,9 +208,12 @@ class MDState(TypedDict):
     hitl_pause_after_compile: Optional[bool]     # Review compiled protocol before mapping
     allow_partial_combined: Optional[bool]       # If True, Ward may run on a sparse matrix
     current_sim_index: Optional[int]             # Index into sim_prompts (which sim is next)
+    current_sim_label: Optional[str]             # Active sim label (mirrors progress.active_sim_label)
     completed_sim_states: Optional[List[Dict[str, Any]]]  # Saved state snapshots after each sim completes
     sim_working_dirs: Optional[List[str]]        # Per-sim working directories (e.g., base_dir/1abc/)
     multi_sim_base_dir: Optional[str]            # Base directory for multi-simulation checkpoint mirroring
+    pipeline_subtask_type: Optional[str]         # Original CLI subtask (survives prep-only filter)
+    reuse_hpc: Optional[bool]                    # Reuse existing HPC outputs; skip submit
 
     # Cross-sim HPC pool (SLURM job queue across simulations)
     hpc_pool: Optional[Dict[str, Any]]

@@ -2,11 +2,14 @@
 Ligand Topology Generation with Acpype/Antechamber
 Generates GAFF/GAFF2 parameters for small molecules
 """
+import logging
 import subprocess
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Tuple
 from langchain.tools import tool
 import shutil
+
+logger = logging.getLogger(__name__)
 
 
 class LigandTopologyGenerator:
@@ -65,6 +68,94 @@ class LigandTopologyGenerator:
                     fout.write(line)
 
         return str(sanitized)
+
+    @staticmethod
+    def _hydrogen_count(pdb_path: Path) -> int:
+        count = 0
+        for line in pdb_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if not line.startswith(("ATOM", "HETATM")):
+                continue
+            name = line[12:16].strip()
+            element = line[76:78].strip() if len(line) >= 78 else ""
+            if element == "H" or name.startswith("H"):
+                count += 1
+        return count
+
+    @staticmethod
+    def _formal_charge_from_sdf(sdf_text: str) -> Optional[int]:
+        total = 0
+        found = False
+        for line in sdf_text.splitlines():
+            if not line.startswith("M  CHG"):
+                continue
+            found = True
+            parts = line.split()
+            # "M  CHG  n  atom1 charge1 atom2 charge2 ..."
+            try:
+                n_charges = int(parts[2])
+            except (IndexError, ValueError):
+                continue
+            pairs = parts[3 : 3 + 2 * n_charges]
+            for charge in pairs[1::2]:
+                total += int(charge)
+        return total if found else 0
+
+    def _protonate_heavy_atom_ligand(
+        self,
+        ligand_pdb: str,
+        output_dir: Path,
+    ) -> Tuple[str, Optional[int], Optional[str]]:
+        """Add hydrogens at pH 7.4 when the ligand PDB has none.
+
+        AlphaFold ligand records are heavy atoms only. Antechamber then
+        invents bond orders (carbonyls in place of hydroxyls). Open Babel
+        protonation keeps the heavy-atom coordinates and the formal charge.
+        """
+        src = Path(ligand_pdb)
+        if src.suffix.lower() != ".pdb" or self._hydrogen_count(src) > 0:
+            return ligand_pdb, None, None
+        obabel = shutil.which("obabel")
+        if not obabel:
+            return ligand_pdb, None, "obabel not found; ligand hydrogens were not added"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        mol2_path = output_dir / f"{src.stem}_protonated.mol2"
+        pdb_path = output_dir / f"{src.stem}_protonated.pdb"
+        try:
+            to_mol2 = subprocess.run(
+                [obabel, str(src), "-O", str(mol2_path), "-p", "7.4"],
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+            if to_mol2.returncode != 0 or not mol2_path.is_file():
+                return ligand_pdb, None, f"obabel protonation failed: {to_mol2.stderr[-400:]}"
+            to_pdb = subprocess.run(
+                [obabel, str(mol2_path), "-O", str(pdb_path)],
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+            to_sdf = subprocess.run(
+                [obabel, str(mol2_path), "-osdf"],
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+        except subprocess.TimeoutExpired:
+            return ligand_pdb, None, "obabel protonation timed out"
+        if to_pdb.returncode != 0 or not pdb_path.is_file():
+            return ligand_pdb, None, f"obabel PDB write failed: {to_pdb.stderr[-400:]}"
+        if self._hydrogen_count(pdb_path) == 0:
+            return ligand_pdb, None, "obabel wrote a ligand PDB that still has no hydrogens"
+        charge = self._formal_charge_from_sdf(to_sdf.stdout or "") if to_sdf.returncode == 0 else None
+        logger.info(
+            "Protonated %s at pH 7.4 -> %s (%d hydrogens, formal charge %s)",
+            src.name,
+            pdb_path.name,
+            self._hydrogen_count(pdb_path),
+            charge,
+        )
+        return str(pdb_path), charge, None
     
     def generate_with_acpype(
         self,
@@ -474,28 +565,37 @@ class LigandTopologyGenerator:
             preferred_tool = "antechamber"
         elif preferred_tool == "antechamber" and not deps["antechamber"] and deps["acpype"]:
             preferred_tool = "acpype"
+
+        out = Path(output_dir)
+        ligand_pdb, detected_charge, protonation_warning = self._protonate_heavy_atom_ligand(
+            ligand_pdb, out
+        )
+        if net_charge is None and detected_charge is not None:
+            net_charge = detected_charge
         
         # Try preferred tool first
         if preferred_tool == "acpype" and deps["acpype"]:
-            acpype_result = self._generate_with_acpype_fallbacks(
+            result = self._generate_with_acpype_fallbacks(
                 ligand_pdb, output_dir, charge_method, net_charge, atom_type
             )
-            return acpype_result
-
         elif preferred_tool == "antechamber" and deps["antechamber"]:
-            return self.generate_with_antechamber(
+            result = self.generate_with_antechamber(
                 ligand_pdb, output_dir, charge_method, net_charge, atom_type
             )
-        
-        # Fallback to available tool
-        if deps["acpype"]:
-            return self._generate_with_acpype_fallbacks(
+        elif deps["acpype"]:
+            result = self._generate_with_acpype_fallbacks(
                 ligand_pdb, output_dir, charge_method, net_charge, atom_type
             )
         else:
-            return self.generate_with_antechamber(
+            result = self.generate_with_antechamber(
                 ligand_pdb, output_dir, charge_method, net_charge, atom_type
             )
+        if protonation_warning:
+            result["protonation_warning"] = protonation_warning
+        elif detected_charge is not None:
+            result["ligand_formal_charge"] = detected_charge
+            result["hydrogens_added"] = True
+        return result
 
 
 # LangChain tool wrapper

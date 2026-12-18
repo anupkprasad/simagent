@@ -158,6 +158,30 @@ def mark_stage_done(state: Dict[str, Any], stage: str) -> None:
     if key not in done:
         done.append(key)
     state["completed_pipeline_stages"] = done
+    # Keep multi_sim_progress in sync. stage_tick used to only update
+    # completed_pipeline_stages, leaving agents at "in_progress" so the
+    # supervisor treated prep-only campaigns as incomplete and routed to HPC.
+    try:
+        from agentic.multi_sim_progress import mark_agent_status
+
+        progress = state.get("multi_sim_progress") or {}
+        label = progress.get("active_sim_label")
+        if not label and state.get("is_multi_simulation"):
+            label = state.get("current_sim_label")
+        if label:
+            mark_agent_status(state, str(label), key, "done")
+    except Exception:
+        pass
+    # Drop sticky false-negative preprocess errors once the stage is accepted.
+    if key == "preprocessing":
+        state["errors"] = [
+            e
+            for e in (state.get("errors") or [])
+            if not (
+                isinstance(e, str)
+                and e.startswith("Preprocessing failed: Preprocessing completed")
+            )
+        ]
 
 
 def stage_already_done(state: Dict[str, Any], stage: str) -> bool:

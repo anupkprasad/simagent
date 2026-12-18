@@ -6,7 +6,7 @@ Includes all simulation phases: minimization, NVT, NPT, and production MD.
 """
 import os
 from pathlib import Path
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional, List, Union
 from langchain.tools import tool
 
 
@@ -16,7 +16,7 @@ def generate_slurm_script(
     working_dir: str,
     topology_file: str = "topol.top",
     input_structure: str = "system.gro",
-    simulation_phases: Optional[List[str]] = None,
+    simulation_phases: Optional[Union[List[str], str]] = None,
     partition: str = "gpu_p",
     nodes: int = 1,
     ntasks: int = 1,
@@ -68,8 +68,11 @@ def generate_slurm_script(
         ... )
     """
     try:
-        # Default simulation phases
-        if simulation_phases is None:
+        # Default / coerce simulation phases. Callers (and LLMs) may pass a
+        # single label such as "production" instead of a list of MD stages.
+        if simulation_phases is None or isinstance(simulation_phases, str):
+            simulation_phases = ["minim", "nvt", "npt", "md"]
+        elif not isinstance(simulation_phases, list) or not simulation_phases:
             simulation_phases = ["minim", "nvt", "npt", "md"]
 
         # Validate working directory and convert to absolute path

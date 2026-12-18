@@ -48,16 +48,21 @@ STANDARD_OUTPUT_FILES: Dict[str, Dict[str, str]] = {
 # Extra overall names that also satisfy a metric (e.g. generic two-group COM).
 STANDARD_OUTPUT_ALTERNATES: Dict[str, Dict[str, tuple[str, ...]]] = {
     "com": {
-        "data": ("com_distance.csv",),
-        "plot": ("com_distance.png",),
+        "data": ("com_distance.csv", "com_dihedral.csv"),
+        "plot": ("com_distance.png", "com_dihedral.png", "com_vs_dihedral.png"),
     },
 }
 
 # Canonical built-in analysis tools that satisfy each metric group.
 # Used by the planner to avoid false "missing tool" → programmer invocations.
 METRIC_TO_CANONICAL_TOOLS: Dict[str, tuple[str, ...]] = {
-    "com": ("calculate_ligand_pocket_distance", "calculate_com_distance"),
+    "com": (
+        "calculate_ligand_pocket_distance",
+        "calculate_com_distance",
+        "calculate_glycan_pose",
+    ),
     "contacts": ("calculate_protein_ligand_contacts",),
+    "mmgbsa": ("calculate_mmgbsa",),
     "pocket_sasa": ("calculate_pocket_sasa",),
     "residence": ("analyze_ligand_residence",),
     "pocket_rmsf": ("calculate_pocket_rmsf",),
@@ -1598,6 +1603,7 @@ def detect_com_distance_mode(goal: str) -> str:
     )
     protein_com_markers = (
         "whole protein",
+        "whole-protein",
         "entire protein",
         "protein com",
         "protein center of mass",
@@ -1605,9 +1611,13 @@ def detect_com_distance_mode(goal: str) -> str:
         "com of protein",
         "protein-to-ligand com",
         "protein to ligand com",
+        "signed twist",
+        "signed dihedral",
     )
     wants_pocket = any(m in text for m in pocket_markers)
     wants_protein_com = any(m in text for m in protein_com_markers)
+    if re.search(r"not (?:a |the )?(?:pocket-only|pocket only|a pocket)\b", text):
+        wants_pocket = False
     if wants_pocket and wants_protein_com:
         return "both"
     if wants_protein_com:

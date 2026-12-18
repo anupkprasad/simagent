@@ -1140,17 +1140,21 @@ Output as JSON with this structure:
             if "email" not in enriched and state.get("user_email"):
                 enriched["email"] = state["user_email"]
 
-            if tool_name == "create_slurm_script" and "simulation_phases" not in enriched:
-                simsetup_dir = state.get("simsetup_dir") or str(
-                    Path(state.get("working_directory", ".")) / "simsetup"
-                )
-                hpc_path = Path(hpc_dir)
-                phases = ["minim", "nvt", "npt", "md"]
-                if state.get("extended_minimization") or (
-                    Path(simsetup_dir, "minim2.mdp").is_file()
-                    or hpc_path.joinpath("minim2.mdp").is_file()
-                ):
-                    phases = ["minim", "minim2", "nvt", "npt", "md"]
+            if tool_name == "create_slurm_script":
+                # LLMs sometimes pass a label like "production" instead of a
+                # phase list; coerce before the tool's pydantic validation.
+                phases = enriched.get("simulation_phases")
+                if not isinstance(phases, list) or not phases:
+                    simsetup_dir = state.get("simsetup_dir") or str(
+                        Path(state.get("working_directory", ".")) / "simsetup"
+                    )
+                    hpc_path = Path(hpc_dir)
+                    phases = ["minim", "nvt", "npt", "md"]
+                    if state.get("extended_minimization") or (
+                        Path(simsetup_dir, "minim2.mdp").is_file()
+                        or hpc_path.joinpath("minim2.mdp").is_file()
+                    ):
+                        phases = ["minim", "minim2", "nvt", "npt", "md"]
                 enriched["simulation_phases"] = phases
 
         if tool_name in (

@@ -311,6 +311,61 @@ def _simulations_merged_from_state(final_state: Dict[str, Any]) -> List[Dict[str
         rec = progress_sims.get(label) or {}
         rows.append(_row_from_disk(label, rec, None))
         seen.add(label)
+
+    # LangGraph used to drop undeclared multi_sim_progress from the final
+    # invoke() return. Fall back to sim_prompts + on-disk stage markers so
+    # prep/setup-only campaigns still count as successes.
+    if not rows:
+        try:
+            from agentic.campaign.stage_tick import (
+                preprocess_done_on_disk,
+                setup_done_on_disk,
+            )
+        except Exception:
+            preprocess_done_on_disk = None  # type: ignore[assignment]
+            setup_done_on_disk = None  # type: ignore[assignment]
+        for i, sp in enumerate(final_state.get("sim_prompts") or []):
+            label = sp.get("label")
+            if not label or label in seen:
+                continue
+            wd = sp.get("working_dir") or ""
+            if not wd:
+                continue
+            agents_req = list(
+                (final_state.get("multi_sim_progress") or {}).get("required_agents")
+                or []
+            )
+            if not agents_req:
+                raw = final_state.get("pipeline_agent_list") or final_state.get(
+                    "agent_list"
+                ) or []
+                agents_req = [
+                    {
+                        "preprocess": "preprocessing",
+                        "preprocessing": "preprocessing",
+                        "simsetup": "simsetup",
+                        "setup": "simsetup",
+                        "hpc": "hpc",
+                        "hpcjob": "hpc",
+                        "analysis": "analysis",
+                        "reporter": "reporter",
+                    }.get(str(a), str(a))
+                    for a in raw
+                ]
+            agent_map: Dict[str, str] = {}
+            if "preprocessing" in agents_req and preprocess_done_on_disk and preprocess_done_on_disk(wd):
+                agent_map["preprocessing"] = "done"
+            if "simsetup" in agents_req and setup_done_on_disk and setup_done_on_disk(wd):
+                agent_map["simsetup"] = "done"
+            if agents_req and all(agent_map.get(a) == "done" for a in agents_req):
+                rec = {
+                    "working_dir": wd,
+                    "status": "done",
+                    "agents": agent_map,
+                    "index": i,
+                }
+                rows.append(_row_from_disk(label, rec, None))
+                seen.add(label)
     return rows
 
 

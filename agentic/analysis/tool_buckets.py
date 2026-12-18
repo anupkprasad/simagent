@@ -26,6 +26,8 @@ PER_SIM_TOOL_NAMES: FrozenSet[str] = frozenset({
     "plot_md_multipanel",
     "plot_combined_data",  # per-sim multi-file plot (name is historical)
     "calculate_com_distance",
+    "calculate_glycan_pose",
+    "calculate_mmgbsa",
     "calculate_ligand_pocket_distance",
     "identify_nearby_residues",
     "calculate_min_heavy_atom_distance",
@@ -72,6 +74,8 @@ COMBINED_TOOL_NAMES: FrozenSet[str] = frozenset({
     "plot_combined_rmsf_segment_bars",
     "run_combined_rmsf_segment_analysis",
     "run_combined_com_distance_analysis",
+    "plot_glycan_pose_comparison",
+    "plot_mmgbsa_comparison",
     "plot_rmsf_apo_holo_comparison",
     "run_combined_rmsf_apo_holo_analysis",
     "run_combined_dccm_apo_holo_analysis",

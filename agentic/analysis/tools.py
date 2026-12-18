@@ -34,6 +34,8 @@ from src.analysis.summary_logger import initialize_summary_file, generate_summar
 from src.analysis.dssp_analyzer import analyze_secondary_structure
 from src.analysis.sasa_calculator import calculate_sasa, plot_sasa
 from src.analysis.com_distance_calculator import calculate_com_distance, calculate_ligand_pocket_distance
+from src.analysis.glycan_pose import calculate_glycan_pose, plot_glycan_pose_comparison
+from src.analysis.mmgbsa_calculator import calculate_mmgbsa, plot_mmgbsa_comparison
 from src.analysis.proximity_analyzer import identify_nearby_residues, calculate_min_heavy_atom_distance
 from src.analysis.interface_analyzer import calculate_hbond_occupancy, calculate_salt_bridge_distances
 from src.analysis.dccm_calculator import (
@@ -170,6 +172,10 @@ __all__ = [
     "plot_md_data",
     "plot_md_multipanel",
     "calculate_com_distance",
+    "calculate_glycan_pose",
+    "plot_glycan_pose_comparison",
+    "calculate_mmgbsa",
+    "plot_mmgbsa_comparison",
     "calculate_ligand_pocket_distance",
     "identify_nearby_residues",
     "calculate_min_heavy_atom_distance",
@@ -268,6 +274,8 @@ _PER_SIM_ANALYSIS_TOOLS = [
     plot_md_multipanel,
     plot_combined_data,
     calculate_com_distance,
+    calculate_glycan_pose,
+    calculate_mmgbsa,
     calculate_ligand_pocket_distance,
     identify_nearby_residues,
     calculate_min_heavy_atom_distance,
@@ -313,6 +321,8 @@ _COMBINED_ANALYSIS_TOOLS = [
     plot_combined_rmsf_segment_bars,
     run_combined_rmsf_segment_analysis,
     run_combined_com_distance_analysis,
+    plot_glycan_pose_comparison,
+    plot_mmgbsa_comparison,
     plot_rmsf_apo_holo_comparison,
     run_combined_rmsf_apo_holo_analysis,
     run_combined_dccm_apo_holo_analysis,
@@ -495,6 +505,8 @@ class AnalysisToolExecutor:
             "plot_md_data": plot_md_data,
             "plot_md_multipanel": plot_md_multipanel,
             "calculate_com_distance": calculate_com_distance,
+            "calculate_glycan_pose": calculate_glycan_pose,
+            "calculate_mmgbsa": calculate_mmgbsa,
             "calculate_ligand_pocket_distance": calculate_ligand_pocket_distance,
             "identify_nearby_residues": identify_nearby_residues,
             "calculate_min_heavy_atom_distance": calculate_min_heavy_atom_distance,
@@ -541,6 +553,8 @@ class AnalysisToolExecutor:
                 "plot_combined_rmsf_segment_bars": plot_combined_rmsf_segment_bars,
                 "run_combined_rmsf_segment_analysis": run_combined_rmsf_segment_analysis,
                 "run_combined_com_distance_analysis": run_combined_com_distance_analysis,
+                "plot_glycan_pose_comparison": plot_glycan_pose_comparison,
+                "plot_mmgbsa_comparison": plot_mmgbsa_comparison,
                 "plot_rmsf_apo_holo_comparison": plot_rmsf_apo_holo_comparison,
                 "run_combined_rmsf_apo_holo_analysis": run_combined_rmsf_apo_holo_analysis,
                 "run_combined_dccm_apo_holo_analysis": run_combined_dccm_apo_holo_analysis,
@@ -978,6 +992,8 @@ class AnalysisToolExecutor:
                     "calculate_sasa": ["sasa.dat"],
                     "calculate_dccm": ["dccm.dat", "dccm.csv", "dccm_matrix.dat"],
                     "calculate_com_distance": ["com_distance.dat", "com_distance.csv"],
+                    "calculate_glycan_pose": ["com_dihedral.csv", "com_dihedral.png"],
+                    "calculate_mmgbsa": ["mmgbsa_summary.csv", "mmgbsa_energy.png"],
                     "calculate_ligand_pocket_distance": [
                         "ligand_pocket_distance.csv",
                         "ligand_pocket_distance.dat",
@@ -1069,6 +1085,14 @@ class AnalysisToolExecutor:
         # Older campaign pins used this name; the registered tool is the longer one.
         if tool_name == "calculate_gyration":
             tool_name = "calculate_radius_of_gyration"
+        if tool_name in {"custom_script", "run_script", "pose_scatter", "pose_scatter.py"}:
+            blob = " ".join(str(v) for v in kwargs.values()).lower()
+            if tool_name.startswith("pose_scatter") or "pose_scatter" in blob or "dihedral" in blob:
+                tool_name = "plot_glycan_pose_comparison"
+                kwargs.setdefault(
+                    "working_dir",
+                    str(Path(self.working_dir).parent if Path(self.working_dir).name == "analysis" else self.working_dir),
+                )
         if tool_name not in self.tools:
             try:
                 from agentic.utils.sandbox_files import execute_sandbox_tool

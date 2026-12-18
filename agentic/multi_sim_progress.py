@@ -531,6 +531,7 @@ def per_sim_analysis_done_on_disk(
         "pocket_sasa.csv",
         "rmsd_mean_std.dat",
         "summary_scalars.json",
+        "com_dihedral.csv",
     )
     search_dirs = [analysis_dir]
     if analysis_dir.is_dir():
@@ -598,6 +599,7 @@ def merge_completed_states_from_progress(state: Dict[str, Any]) -> None:
         agents_done = rec.get("status") == "done" or (
             bool(agents) and all(agent_map.get(a) == "done" for a in agents)
         )
+        needs_analysis = "analysis" in agents or "reporter" in agents
         if hpc_only:
             if not (hpc_submitted or hpc_complete or agents_done):
                 continue
@@ -606,7 +608,15 @@ def merge_completed_states_from_progress(state: Dict[str, Any]) -> None:
                 agent_map.get(a) != "done" for a in agents
             ):
                 continue
-            if wd and not per_sim_post_hpc_artifacts_ready(wd) and not hpc_submitted:
+            # Prep/setup-only campaigns never produce analysis/reporter HTML —
+            # requiring those artifacts left completed_sim_states empty and the
+            # CLI reported 0 successes despite done preprocess+simsetup.
+            if (
+                needs_analysis
+                and wd
+                and not per_sim_post_hpc_artifacts_ready(wd)
+                and not hpc_submitted
+            ):
                 continue
 
         idx = rec.get("index", 0)
@@ -1234,6 +1244,16 @@ def _reconcile_sim_agents_from_disk(rec: Dict[str, Any], agents: List[str]) -> N
                     rec["agents"][stage] = "done"
     except Exception:
         pass
+
+    try:
+        from agentic.campaign.stage_tick import (
+            preprocess_done_on_disk,
+            setup_done_on_disk,
+        )
+    except Exception:
+        preprocess_done_on_disk = None  # type: ignore[assignment]
+        setup_done_on_disk = None  # type: ignore[assignment]
+
     for agent in agents:
         sub = {
             "preprocessing": "preprocess",
@@ -1252,6 +1272,21 @@ def _reconcile_sim_agents_from_disk(rec: Dict[str, Any], agents: List[str]) -> N
             elif rec["agents"].get(agent) not in ("done", "failed"):
                 # Prior production files alone do not mean this run's HPC started.
                 rec["agents"][agent] = "pending"
+        elif agent == "preprocessing":
+            # Match stage_tick: cleaned protein outputs mean preprocess is done.
+            # Leaving these as "in_progress" made prep-only campaigns look
+            # incomplete and the supervisor fell through to an HPC retry.
+            if preprocess_done_on_disk and preprocess_done_on_disk(sim_dir):
+                rec["agents"][agent] = "done"
+            elif marker.is_dir() and any(marker.iterdir()):
+                if rec["agents"].get(agent) != "done":
+                    rec["agents"][agent] = "in_progress"
+        elif agent == "simsetup":
+            if setup_done_on_disk and setup_done_on_disk(sim_dir):
+                rec["agents"][agent] = "done"
+            elif marker.is_dir() and any(marker.iterdir()):
+                if rec["agents"].get(agent) != "done":
+                    rec["agents"][agent] = "in_progress"
         elif agent == "analysis" and (marker / "analysis_summary.jsonl").is_file():
             if per_sim_analysis_done_on_disk(str(sim_dir)):
                 rec["agents"][agent] = "done"
@@ -1365,18 +1400,28 @@ def post_combined_artifacts_ok(
         return False
 
     overlays = sorted(adir.glob("*_overlay.png"))
+    pose_plot = adir / "com_vs_dihedral.png"
     strong = (
         adir / "classification_features.csv",
         adir / "classification_clusters.json",
         adir / "com_distance_overlay.png",
         adir / "ligand_rmsf_overlay.png",
         adir / "pocket_rmsf_overlay.png",
+        pose_plot,
     )
     has_strong = any(p.is_file() for p in strong) or bool(overlays)
     if not has_strong:
         return False
 
     need = {str(x).strip().lower() for x in (expected_labels or []) if str(x).strip()}
+    if pose_plot.is_file():
+        pose_labels = {
+            path.parent.parent.name.strip().lower()
+            for path in adir.parent.glob("*/analysis/com_dihedral.csv")
+            if path.is_file() and path.stat().st_size > 0
+        }
+        if len(need) < 2 or need.issubset(pose_labels):
+            return True
     if len(need) < 2:
         # Unknown / single-label set: overlays or multi-row stats are enough
         if overlays:
