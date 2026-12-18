@@ -230,14 +230,42 @@ def build_analysis_summary_text(
 ) -> str:
     """Build a concise text summary of simulation analysis for LLM prompts."""
     lines: List[str] = []
-    stats_map = dict(analysis_stats or {})
-
+    entries = []
     if analysis_data and isinstance(analysis_data, dict):
-        for entry in analysis_data.get("entries", []):
+        entries = [
+            entry for entry in analysis_data.get("entries", [])
+            if isinstance(entry, dict)
+        ]
+    labeled = any(entry.get("simulation_label") for entry in entries)
+
+    if labeled:
+        for entry in entries:
             atype = entry.get("analysis_type", "Unknown")
             stats = entry.get("statistics", {})
-            if isinstance(stats, dict) and stats:
-                stats_map.setdefault(atype, stats)
+            label = entry.get("simulation_label") or "simulation"
+            if not isinstance(stats, dict) or not stats:
+                continue
+            numeric = {
+                k: v for k, v in stats.items()
+                if isinstance(v, (int, float)) and not k.startswith("_")
+            }
+            if not numeric:
+                continue
+            stat_line = ", ".join(
+                f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}"
+                for k, v in list(numeric.items())[:8]
+            )
+            line = f"- {label} / {atype}: {stat_line}"
+            if line not in lines:
+                lines.append(line)
+        return "\n".join(lines) if lines else "No quantitative analysis statistics available."
+
+    stats_map = dict(analysis_stats or {})
+    for entry in entries:
+        atype = entry.get("analysis_type", "Unknown")
+        stats = entry.get("statistics", {})
+        if isinstance(stats, dict) and stats:
+            stats_map.setdefault(atype, stats)
 
     for atype, stats in stats_map.items():
         if not isinstance(stats, dict):
@@ -710,8 +738,11 @@ def extract_analysis_stats_from_entries(
     for entry in analysis_data.get("entries", []):
         atype = entry.get("analysis_type")
         stats = entry.get("statistics")
-        if atype and isinstance(stats, dict) and stats:
-            stats_map[atype] = stats
+        if not (atype and isinstance(stats, dict) and stats):
+            continue
+        label = entry.get("simulation_label")
+        key = f"{label}:{atype}" if label else atype
+        stats_map[key] = stats
     return stats_map
 
 

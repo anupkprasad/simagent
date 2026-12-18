@@ -1,9 +1,9 @@
 {
   "limit": null,
-  "prompt_tokens": 167317,
-  "completion_tokens": 85650,
-  "total_tokens": 252967,
-  "calls": 41,
+  "prompt_tokens": 235611,
+  "completion_tokens": 108794,
+  "total_tokens": 344405,
+  "calls": 52,
   "estimated_calls": 0,
   "remaining": null,
   "billing_enabled": false,
@@ -33,10 +33,10 @@
       "calls": 4
     },
     "final_report": {
-      "prompt_tokens": 4669,
-      "completion_tokens": 11315,
-      "total_tokens": 15984,
-      "calls": 7
+      "prompt_tokens": 7762,
+      "completion_tokens": 14763,
+      "total_tokens": 22525,
+      "calls": 9
     },
     "hpc": {
       "prompt_tokens": 3173,
@@ -45,129 +45,19 @@
       "calls": 1
     },
     "analysis": {
-      "prompt_tokens": 54083,
-      "completion_tokens": 23234,
-      "total_tokens": 77317,
-      "calls": 3
+      "prompt_tokens": 82298,
+      "completion_tokens": 26674,
+      "total_tokens": 108972,
+      "calls": 4
     },
     "reporter": {
-      "prompt_tokens": 37943,
-      "completion_tokens": 13872,
-      "total_tokens": 51815,
-      "calls": 10
+      "prompt_tokens": 74929,
+      "completion_tokens": 30128,
+      "total_tokens": 105057,
+      "calls": 18
     }
   },
   "call_log": [
-    {
-      "prompt_tokens": 2576,
-      "completion_tokens": 1651,
-      "total_tokens": 4227,
-      "model": "gpt-oss:20b",
-      "agent": "reporter",
-      "method": "prompt",
-      "estimated": false,
-      "timestamp": "2026-11-13T20:35:22"
-    },
-    {
-      "prompt_tokens": 1394,
-      "completion_tokens": 1197,
-      "total_tokens": 2591,
-      "model": "gpt-oss:20b",
-      "agent": "supervisor",
-      "method": "prompt",
-      "estimated": false,
-      "timestamp": "2026-11-11T11:46:06"
-    },
-    {
-      "prompt_tokens": 1334,
-      "completion_tokens": 235,
-      "total_tokens": 1569,
-      "model": "gpt-oss:20b",
-      "agent": "supervisor",
-      "method": "prompt_raw",
-      "estimated": false,
-      "timestamp": "2026-11-11T11:46:16"
-    },
-    {
-      "prompt_tokens": 12150,
-      "completion_tokens": 912,
-      "total_tokens": 13062,
-      "model": "gpt-oss:20b",
-      "agent": "supervisor",
-      "method": "prompt_raw",
-      "estimated": false,
-      "timestamp": "2026-11-11T11:46:38"
-    },
-    {
-      "prompt_tokens": 1305,
-      "completion_tokens": 740,
-      "total_tokens": 2045,
-      "model": "gpt-oss:20b",
-      "agent": "supervisor",
-      "method": "prompt",
-      "estimated": false,
-      "timestamp": "2026-11-11T11:46:55"
-    },
-    {
-      "prompt_tokens": 3572,
-      "completion_tokens": 2960,
-      "total_tokens": 6532,
-      "model": "gpt-oss:20b",
-      "agent": "planner",
-      "method": "prompt_raw",
-      "estimated": false,
-      "timestamp": "2026-11-11T11:47:31"
-    },
-    {
-      "prompt_tokens": 3895,
-      "completion_tokens": 2943,
-      "total_tokens": 6838,
-      "model": "gpt-oss:20b",
-      "agent": "preprocess",
-      "method": "prompt",
-      "estimated": false,
-      "timestamp": "2026-11-11T11:48:16"
-    },
-    {
-      "prompt_tokens": 2953,
-      "completion_tokens": 2599,
-      "total_tokens": 5552,
-      "model": "gpt-oss:20b",
-      "agent": "simsetup",
-      "method": "prompt",
-      "estimated": false,
-      "timestamp": "2026-11-11T11:48:48"
-    },
-    {
-      "prompt_tokens": 1394,
-      "completion_tokens": 1197,
-      "total_tokens": 2591,
-      "model": "gpt-oss:20b",
-      "agent": "supervisor",
-      "method": "prompt",
-      "estimated": false,
-      "timestamp": "2026-11-11T11:46:06"
-    },
-    {
-      "prompt_tokens": 1334,
-      "completion_tokens": 235,
-      "total_tokens": 1569,
-      "model": "gpt-oss:20b",
-      "agent": "supervisor",
-      "method": "prompt_raw",
-      "estimated": false,
-      "timestamp": "2026-11-11T11:46:16"
-    },
-    {
-      "prompt_tokens": 12150,
-      "completion_tokens": 912,
-      "total_tokens": 13062,
-      "model": "gpt-oss:20b",
-      "agent": "supervisor",
-      "method": "prompt_raw",
-      "estimated": false,
-      "timestamp": "2026-11-11T11:46:38"
-    },
     {
       "prompt_tokens": 1311,
       "completion_tokens": 625,
@@ -2057,9 +1947,119 @@
       "method": "prompt",
       "estimated": false,
       "timestamp": "2026-11-17T15:38:00"
+    },
+    {
+      "prompt_tokens": 28215,
+      "completion_tokens": 3440,
+      "total_tokens": 31655,
+      "model": "gpt-oss:20b",
+      "agent": "analysis",
+      "method": "prompt_raw",
+      "estimated": false,
+      "timestamp": "2026-12-18T14:54:10"
+    },
+    {
+      "prompt_tokens": 3461,
+      "completion_tokens": 1319,
+      "total_tokens": 4780,
+      "model": "gpt-oss:20b",
+      "agent": "reporter",
+      "method": "prompt",
+      "estimated": false,
+      "timestamp": "2026-12-18T14:55:00"
+    },
+    {
+      "prompt_tokens": 8192,
+      "completion_tokens": 2166,
+      "total_tokens": 10358,
+      "model": "gpt-oss:20b",
+      "agent": "reporter",
+      "method": "prompt",
+      "estimated": false,
+      "timestamp": "2026-12-18T14:56:50"
+    },
+    {
+      "prompt_tokens": 3765,
+      "completion_tokens": 2146,
+      "total_tokens": 5911,
+      "model": "gpt-oss:20b",
+      "agent": "reporter",
+      "method": "prompt",
+      "estimated": false,
+      "timestamp": "2026-12-18T14:57:01"
+    },
+    {
+      "prompt_tokens": 1631,
+      "completion_tokens": 293,
+      "total_tokens": 1924,
+      "model": "gpt-oss:20b",
+      "agent": "reporter",
+      "method": "prompt_raw",
+      "estimated": false,
+      "timestamp": "2026-12-18T14:57:10"
+    },
+    {
+      "prompt_tokens": 2469,
+      "completion_tokens": 1703,
+      "total_tokens": 4172,
+      "model": "gpt-oss:20b",
+      "agent": "final_report",
+      "method": "prompt",
+      "estimated": false,
+      "timestamp": "2026-12-18T14:57:35"
+    },
+    {
+      "prompt_tokens": 2503,
+      "completion_tokens": 1783,
+      "total_tokens": 4286,
+      "model": "gpt-oss:20b",
+      "agent": "reporter",
+      "method": "prompt",
+      "estimated": false,
+      "timestamp": "2026-12-18T15:01:41"
+    },
+    {
+      "prompt_tokens": 8192,
+      "completion_tokens": 6303,
+      "total_tokens": 14495,
+      "model": "gpt-oss:20b",
+      "agent": "reporter",
+      "method": "prompt",
+      "estimated": false,
+      "timestamp": "2026-12-18T15:02:33"
+    },
+    {
+      "prompt_tokens": 7739,
+      "completion_tokens": 2000,
+      "total_tokens": 9739,
+      "model": "gpt-oss:20b",
+      "agent": "reporter",
+      "method": "prompt",
+      "estimated": false,
+      "timestamp": "2026-12-18T15:02:45"
+    },
+    {
+      "prompt_tokens": 1503,
+      "completion_tokens": 246,
+      "total_tokens": 1749,
+      "model": "gpt-oss:20b",
+      "agent": "reporter",
+      "method": "prompt_raw",
+      "estimated": false,
+      "timestamp": "2026-12-18T15:02:53"
+    },
+    {
+      "prompt_tokens": 624,
+      "completion_tokens": 1745,
+      "total_tokens": 2369,
+      "model": "gpt-oss:20b",
+      "agent": "final_report",
+      "method": "prompt",
+      "estimated": false,
+      "timestamp": "2026-12-18T15:03:22"
     }
   ],
-  "updated_at": "2026-11-17T15:38:00",
+  "updated_at": "2026-12-18T15:03:22",
   "tracking_enabled": true,
   "budget_enforced": false
 }

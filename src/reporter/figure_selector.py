@@ -895,6 +895,10 @@ def summarize_findings_for_literature(
     if not entries:
         return ""
 
+    labeled = any(isinstance(entry, dict) and entry.get("simulation_label") for entry in entries)
+    if labeled:
+        max_entries = max(max_entries, len(entries))
+
     lines: List[str] = []
     for entry in entries[:max_entries]:
         atype = entry.get("analysis_type", "Unknown")
@@ -909,7 +913,9 @@ def summarize_findings_for_literature(
         ][:4]
         if nums:
             stat_str = ", ".join(f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}" for k, v in nums)
-            lines.append(f"- {atype}: {stat_str}")
+            label = entry.get("simulation_label")
+            prefix = f"{label} / {atype}" if label else atype
+            lines.append(f"- {prefix}: {stat_str}")
 
     return "\n".join(lines)
 

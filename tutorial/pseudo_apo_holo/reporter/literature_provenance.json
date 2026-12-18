@@ -1277,12 +1277,12 @@
           "query_key": "pubmed:ERBB3_md"
         },
         {
-          "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
-          "year": 2022,
-          "pmid": "35108525",
-          "doi": "10.1016/j.celrep.2021.110291",
+          "title": "Inhibitor-induced HER2-HER3 heterodimerisation promotes proliferation through a novel dimer interface.",
+          "year": 2018,
+          "pmid": "29712619",
+          "doi": "10.7554/eLife.32271",
           "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35108525/",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29712619/",
           "query_key": "pubmed:ERBB3_md"
         },
         {
@@ -1295,21 +1295,21 @@
           "query_key": "pubmed:ERBB3_function"
         },
         {
+          "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
+          "year": 2022,
+          "pmid": "35108525",
+          "doi": "10.1016/j.celrep.2021.110291",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35108525/",
+          "query_key": "pubmed:ERBB3_function"
+        },
+        {
           "title": "ErbB Receptors and Cancer.",
           "year": 2017,
           "pmid": "28791631",
           "doi": "10.1007/978-1-4939-7219-7_1",
           "source": null,
           "url": "https://pubmed.ncbi.nlm.nih.gov/28791631/",
-          "query_key": "pubmed:ERBB3_function"
-        },
-        {
-          "title": "NRG1 fusions in breast cancer.",
-          "year": 2021,
-          "pmid": "33413557",
-          "doi": "10.1186/s13058-020-01377-5",
-          "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/33413557/",
           "query_key": "pubmed:ERBB3_function"
         },
         {
@@ -1403,12 +1403,12 @@
           "query_key": "pubmed:MLKL_function"
         },
         {
-          "title": "Sublethal necroptosis signaling promotes inflammation and liver cancer.",
-          "year": 2023,
-          "pmid": "37329888",
-          "doi": "10.1016/j.immuni.2023.05.017",
+          "title": "ZBP1 senses splicing aberration through Z-RNA to promote cell death.",
+          "year": 2025,
+          "pmid": "40267920",
+          "doi": "10.1016/j.molcel.2025.03.023",
           "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37329888/",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40267920/",
           "query_key": "pubmed:MLKL_function"
         },
         {
@@ -1421,12 +1421,21 @@
           "query_key": "pubmed:TITIN_md"
         },
         {
-          "title": "Titin domains with reduced core hydrophobicity cause dilated cardiomyopathy.",
-          "year": 2023,
-          "pmid": "38052212",
-          "doi": "10.1016/j.celrep.2023.113490",
+          "title": "Advanced Evolution of Pathogenesis Concepts in Cardiomyopathies.",
+          "year": 2019,
+          "pmid": "30995779",
+          "doi": "10.3390/jcm8040520",
           "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/38052212/",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30995779/",
+          "query_key": "pubmed:TITIN_md"
+        },
+        {
+          "title": "Sirtuin 3, Endothelial Metabolic Reprogramming, and Heart Failure With Preserved Ejection Fraction.",
+          "year": 2019,
+          "pmid": "31425381",
+          "doi": "10.1097/FJC.0000000000000719",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31425381/",
           "query_key": "pubmed:TITIN_md"
         },
         {
@@ -1436,15 +1445,6 @@
           "doi": "10.1002/pro.3117",
           "source": null,
           "url": "https://pubmed.ncbi.nlm.nih.gov/28097712/",
-          "query_key": "pubmed:TITIN_md"
-        },
-        {
-          "title": "Advanced Evolution of Pathogenesis Concepts in Cardiomyopathies.",
-          "year": 2019,
-          "pmid": "30995779",
-          "doi": "10.3390/jcm8040520",
-          "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/30995779/",
           "query_key": "pubmed:TITIN_md"
         },
         {
@@ -1484,21 +1484,21 @@
           "query_key": "pubmed:TITIN_function"
         },
         {
+          "title": "Exploring the dynamic mechanism of allosteric drug SHP099 inhibiting SHP2<sup>E69K</sup>.",
+          "year": 2021,
+          "pmid": "33392964",
+          "doi": "10.1007/s11030-020-10179-y",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33392964/",
+          "query_key": "pubmed:theme_obs_flexibility"
+        },
+        {
           "title": "Activation Loop Plasticity and Active Site Coupling in the MAP Kinase, ERK2.",
           "year": 2023,
           "pmid": "37806554",
           "doi": "10.1016/j.jmb.2023.168309",
           "source": null,
           "url": "https://pubmed.ncbi.nlm.nih.gov/37806554/",
-          "query_key": "pubmed:theme_obs_flexibility"
-        },
-        {
-          "title": "Activation loop plasticity and active site coupling in the MAP kinase, ERK2.",
-          "year": 2023,
-          "pmid": "37090603",
-          "doi": "10.1101/2023.04.15.537040",
-          "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37090603/",
           "query_key": "pubmed:theme_obs_flexibility"
         }
       ]
@@ -1526,8 +1526,8 @@
           "source": null,
           "url": "https://pubmed.ncbi.nlm.nih.gov/35108525/",
           "relevance_note": "Mentions: HER3",
-          "query_key": "pubmed:ERBB3_md",
-          "score": 81,
+          "query_key": "pubmed:ERBB3_function",
+          "score": 102,
           "matched_aliases": [
             "HER3"
           ]
@@ -1541,12 +1541,27 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/28730475/",
           "relevance_note": "Mentions: ERBB3, VRK3, MLKL, HER3",
           "query_key": "pubmed:VRK3_md",
-          "score": 81,
+          "score": 102,
           "matched_aliases": [
             "ERBB3",
             "VRK3",
             "MLKL",
             "HER3"
+          ]
+        },
+        {
+          "title": "Discovery of Titin and Its Role in Heart Function and Disease.",
+          "year": 2025,
+          "pmid": "39745989",
+          "doi": "10.1161/CIRCRESAHA.124.323051",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39745989/",
+          "relevance_note": "Mentions: TITIN, TTN",
+          "query_key": "pubmed:TITIN_function",
+          "score": 60,
+          "matched_aliases": [
+            "TITIN",
+            "TTN"
           ]
         },
         {
@@ -1579,6 +1594,34 @@
           ]
         },
         {
+          "title": "Integrated genomic and molecular characterization of cervical cancer.",
+          "year": 2017,
+          "pmid": "28112728",
+          "doi": "10.1038/nature21386",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28112728/",
+          "relevance_note": "Mentions: ERBB3",
+          "query_key": "pubmed:ERBB3_function",
+          "score": 49,
+          "matched_aliases": [
+            "ERBB3"
+          ]
+        },
+        {
+          "title": "Force generation by titin folding.",
+          "year": 2017,
+          "pmid": "28097712",
+          "doi": "10.1002/pro.3117",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28097712/",
+          "relevance_note": "Mentions: TITIN",
+          "query_key": "pubmed:TITIN_md",
+          "score": 45,
+          "matched_aliases": [
+            "TITIN"
+          ]
+        },
+        {
           "title": "Necroptosis: MLKL Polymerization.",
           "year": 2018,
           "pmid": "30294675",
@@ -1588,51 +1631,6 @@
           "relevance_note": "Mentions: MLKL, mixed lineage kinase domain-like",
           "query_key": "pubmed:MLKL_function",
           "score": 44,
-          "matched_aliases": [
-            "MLKL",
-            "mixed lineage kinase domain-like"
-          ]
-        },
-        {
-          "title": "ErbB Receptors and Cancer.",
-          "year": 2017,
-          "pmid": "28791631",
-          "doi": "10.1007/978-1-4939-7219-7_1",
-          "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28791631/",
-          "relevance_note": "Mentions: ERBB3, HER3",
-          "query_key": "pubmed:ERBB3_function",
-          "score": 40,
-          "matched_aliases": [
-            "ERBB3",
-            "HER3"
-          ]
-        },
-        {
-          "title": "Discovery of Titin and Its Role in Heart Function and Disease.",
-          "year": 2025,
-          "pmid": "39745989",
-          "doi": "10.1161/CIRCRESAHA.124.323051",
-          "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/39745989/",
-          "relevance_note": "Mentions: TITIN, TTN",
-          "query_key": "pubmed:TITIN_function",
-          "score": 39,
-          "matched_aliases": [
-            "TITIN",
-            "TTN"
-          ]
-        },
-        {
-          "title": "Genetic and Epigenetic Regulation of the Innate Immune Response to Gout.",
-          "year": 2023,
-          "pmid": "36745138",
-          "doi": "10.1080/08820139.2023.2168554",
-          "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/36745138/",
-          "relevance_note": "Mentions: MLKL, mixed lineage kinase domain-like",
-          "query_key": "pubmed:MLKL_md",
-          "score": 37,
           "matched_aliases": [
             "MLKL",
             "mixed lineage kinase domain-like"
@@ -1649,11 +1647,10 @@
           "doi": "10.1016/j.celrep.2021.110291",
           "pmcid": "PMC8889928",
           "source": null,
-          "evidence_source": "europe_pmc_fulltext",
+          "evidence_source": "abstract",
           "passages": [
             "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors.",
-            "Mutational disruption of ATP binding and molecular dynamics simulation of the apo KD of HER3 identify a conformational coupling of the ATP pocket with a hydrophobic AP-2 pocket, analogous to EGFR, that is critical for tumorigenic signaling and feasible for targeting.",
-            "The analysis confirms the critical role of this kinase dimer in this cancer type and identifies multiple new opportunities for the design of first-in-class allosteric inhibitors for this disease."
+            "Mutational disruption of ATP binding and molecular dynamics simulation of the apo KD of HER3 identify a conformational coupling of the ATP pocket with a hydrophobic AP-2 pocket, analogous to EGFR, that is critical for tumorigenic signaling and feasible for targeting."
           ],
           "relevance_note": "Mentions: HER3"
         },
@@ -1669,6 +1666,19 @@
             "Pseudokinases are kinase-like proteins that have recently emerged as crucial regulatory modules of signal transduction pathways and may well represent a novel class of drug targets."
           ],
           "relevance_note": "Mentions: ERBB3, VRK3, MLKL, HER3"
+        },
+        {
+          "title": "Discovery of Titin and Its Role in Heart Function and Disease.",
+          "pmid": "39745989",
+          "doi": "10.1161/CIRCRESAHA.124.323051",
+          "pmcid": null,
+          "source": null,
+          "evidence_source": "abstract",
+          "passages": [
+            "This review examines the giant elastic protein titin and its critical roles in heart function, both in health and disease, as discovered since its identification nearly 50 years ago.",
+            "Encoded by the TTN (titin gene), titin has emerged as a major disease locus for cardiac disorders."
+          ],
+          "relevance_note": "Mentions: TITIN, TTN"
         },
         {
           "title": "Structures of the HER2-HER3-NRG1\u03b2 complex reveal a dynamic dimer interface.",
@@ -1694,19 +1704,6 @@
             "ZBP1 initiates RIPK3-driven cell death by sensing IAV RNA and activating RIPK3."
           ],
           "relevance_note": "Mentions: MLKL, mixed lineage kinase domain-like"
-        },
-        {
-          "title": "Necroptosis: MLKL Polymerization.",
-          "pmid": "30294675",
-          "doi": null,
-          "pmcid": "PMC6173486",
-          "source": null,
-          "evidence_source": "abstract",
-          "passages": [
-            "Necroptosis is a subtype of regulated necrosis that occurs when caspases are inhibited or fail to activate.",
-            "Stimulus of cell death receptors results in a signaling cascade that triggers caspase independent, immunogenic cell death."
-          ],
-          "relevance_note": "Mentions: MLKL, mixed lineage kinase domain-like"
         }
       ]
     },
@@ -1723,7 +1720,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -1755,7 +1752,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -1778,7 +1775,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -1794,7 +1791,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -1817,7 +1814,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -1841,7 +1838,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -1871,7 +1868,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -1901,7 +1898,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -1917,7 +1914,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -1941,7 +1938,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -1964,7 +1961,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -1980,7 +1977,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2004,7 +2001,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2020,7 +2017,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2043,7 +2040,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2073,7 +2070,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2103,7 +2100,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2135,7 +2132,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2151,7 +2148,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2174,7 +2171,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2206,7 +2203,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2222,7 +2219,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2245,7 +2242,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2268,7 +2265,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2298,7 +2295,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2328,7 +2325,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2344,7 +2341,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2383,7 +2380,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2399,7 +2396,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2438,7 +2435,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2454,7 +2451,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2493,7 +2490,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2509,7 +2506,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2525,7 +2522,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2541,7 +2538,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2564,7 +2561,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2588,7 +2585,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2618,7 +2615,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             },
             {
@@ -2648,7 +2645,7 @@
               "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
               "pmid": "35108525",
               "doi": "10.1016/j.celrep.2021.110291",
-              "evidence_source": "europe_pmc_fulltext",
+              "evidence_source": "abstract",
               "passage": "The allosteric activation of the HER2 kinase domain (KD) by the HER3 KD is required for tumorigenic signaling and can potentially be targeted by allosteric inhibitors."
             }
           ],
@@ -2668,8 +2665,8 @@
           "source": null,
           "url": "https://pubmed.ncbi.nlm.nih.gov/35108525/",
           "relevance_note": "Mentions: HER3",
-          "query_key": "pubmed:ERBB3_md",
-          "score": 81,
+          "query_key": "pubmed:ERBB3_function",
+          "score": 102,
           "matched_aliases": [
             "HER3"
           ]
@@ -2683,12 +2680,27 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/28730475/",
           "relevance_note": "Mentions: ERBB3, VRK3, MLKL, HER3",
           "query_key": "pubmed:VRK3_md",
-          "score": 81,
+          "score": 102,
           "matched_aliases": [
             "ERBB3",
             "VRK3",
             "MLKL",
             "HER3"
+          ]
+        },
+        {
+          "title": "Discovery of Titin and Its Role in Heart Function and Disease.",
+          "year": 2025,
+          "pmid": "39745989",
+          "doi": "10.1161/CIRCRESAHA.124.323051",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39745989/",
+          "relevance_note": "Mentions: TITIN, TTN",
+          "query_key": "pubmed:TITIN_function",
+          "score": 60,
+          "matched_aliases": [
+            "TITIN",
+            "TTN"
           ]
         },
         {
@@ -2721,6 +2733,34 @@
           ]
         },
         {
+          "title": "Integrated genomic and molecular characterization of cervical cancer.",
+          "year": 2017,
+          "pmid": "28112728",
+          "doi": "10.1038/nature21386",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28112728/",
+          "relevance_note": "Mentions: ERBB3",
+          "query_key": "pubmed:ERBB3_function",
+          "score": 49,
+          "matched_aliases": [
+            "ERBB3"
+          ]
+        },
+        {
+          "title": "Force generation by titin folding.",
+          "year": 2017,
+          "pmid": "28097712",
+          "doi": "10.1002/pro.3117",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28097712/",
+          "relevance_note": "Mentions: TITIN",
+          "query_key": "pubmed:TITIN_md",
+          "score": 45,
+          "matched_aliases": [
+            "TITIN"
+          ]
+        },
+        {
           "title": "Necroptosis: MLKL Polymerization.",
           "year": 2018,
           "pmid": "30294675",
@@ -2734,56 +2774,11 @@
             "MLKL",
             "mixed lineage kinase domain-like"
           ]
-        },
-        {
-          "title": "ErbB Receptors and Cancer.",
-          "year": 2017,
-          "pmid": "28791631",
-          "doi": "10.1007/978-1-4939-7219-7_1",
-          "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28791631/",
-          "relevance_note": "Mentions: ERBB3, HER3",
-          "query_key": "pubmed:ERBB3_function",
-          "score": 40,
-          "matched_aliases": [
-            "ERBB3",
-            "HER3"
-          ]
-        },
-        {
-          "title": "Discovery of Titin and Its Role in Heart Function and Disease.",
-          "year": 2025,
-          "pmid": "39745989",
-          "doi": "10.1161/CIRCRESAHA.124.323051",
-          "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/39745989/",
-          "relevance_note": "Mentions: TITIN, TTN",
-          "query_key": "pubmed:TITIN_function",
-          "score": 39,
-          "matched_aliases": [
-            "TITIN",
-            "TTN"
-          ]
-        },
-        {
-          "title": "Genetic and Epigenetic Regulation of the Innate Immune Response to Gout.",
-          "year": 2023,
-          "pmid": "36745138",
-          "doi": "10.1080/08820139.2023.2168554",
-          "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/36745138/",
-          "relevance_note": "Mentions: MLKL, mixed lineage kinase domain-like",
-          "query_key": "pubmed:MLKL_md",
-          "score": 37,
-          "matched_aliases": [
-            "MLKL",
-            "mixed lineage kinase domain-like"
-          ]
         }
       ]
     },
     "6_final_cited": {
-      "n_cited": 5,
+      "n_cited": 6,
       "cited": [
         {
           "title": "Targetable HER3 functions driving tumorigenic signaling in HER2-amplified cancers.",
@@ -2792,7 +2787,7 @@
           "doi": "10.1016/j.celrep.2021.110291",
           "source": null,
           "url": "https://pubmed.ncbi.nlm.nih.gov/35108525/",
-          "query_key": "pubmed:ERBB3_md"
+          "query_key": "pubmed:ERBB3_function"
         },
         {
           "title": "Characterization of Ligand Binding to Pseudokinases Using a Thermal Shift Assay.",
@@ -2804,6 +2799,15 @@
           "query_key": "pubmed:VRK3_md"
         },
         {
+          "title": "Discovery of Titin and Its Role in Heart Function and Disease.",
+          "year": 2025,
+          "pmid": "39745989",
+          "doi": "10.1161/CIRCRESAHA.124.323051",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39745989/",
+          "query_key": "pubmed:TITIN_function"
+        },
+        {
           "title": "Structures of the HER2-HER3-NRG1\u03b2 complex reveal a dynamic dimer interface.",
           "year": 2021,
           "pmid": "34759323",
@@ -2813,15 +2817,6 @@
           "query_key": "pubmed:ERBB3_md"
         },
         {
-          "title": "Necroptosis: MLKL Polymerization.",
-          "year": 2018,
-          "pmid": "30294675",
-          "doi": null,
-          "source": null,
-          "url": "https://pubmed.ncbi.nlm.nih.gov/30294675/",
-          "query_key": "pubmed:MLKL_function"
-        },
-        {
           "title": "Influenza Virus Z-RNAs Induce ZBP1-Mediated Necroptosis.",
           "year": 2020,
           "pmid": "32200799",
@@ -2829,6 +2824,15 @@
           "source": null,
           "url": "https://pubmed.ncbi.nlm.nih.gov/32200799/",
           "query_key": "pubmed:MLKL_function"
+        },
+        {
+          "title": "Integrated genomic and molecular characterization of cervical cancer.",
+          "year": 2017,
+          "pmid": "28112728",
+          "doi": "10.1038/nature21386",
+          "source": null,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28112728/",
+          "query_key": "pubmed:ERBB3_function"
         }
       ]
     }

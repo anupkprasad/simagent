@@ -179,6 +179,15 @@ def required_metric_files_missing(
             missing.append(f"requested metric {metric}: {label}")
         elif not plot_ok:
             missing.append(f"requested metric {metric} plot: {plot_name}")
+    try:
+        from src.analysis.window_outputs import missing_window_outputs
+
+        goal_text = "\n".join(texts)
+        analysis_dir = wd / "analysis"
+        for name in missing_window_outputs(analysis_dir, goal_text):
+            missing.append(f"requested residue window: {name}")
+    except Exception:
+        pass
     return missing
 
 

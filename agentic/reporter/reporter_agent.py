@@ -2194,8 +2194,14 @@ No need to specify image paths in tool_params - they're extracted from the analy
             enriched_prompt=state.get("enriched_prompt") or "",
             policy=policy,
         )
+        finding_entries = selected_entries
+        if is_combined:
+            finding_entries = [
+                entry for entry in (analysis_data.get("entries") or [])
+                if isinstance(entry, dict) and entry.get("statistics")
+            ] or selected_entries
         focused_findings = summarize_findings_for_literature(
-            analysis_data, selected_entries=selected_entries
+            analysis_data, selected_entries=finding_entries
         )
         figure_catalog = build_figure_catalog_for_prompt(selected_entries)
         analysis_stats = extract_analysis_stats_from_entries(analysis_data)
@@ -2344,7 +2350,11 @@ No need to specify image paths in tool_params - they're extracted from the analy
 - Cite with bracket notation [1], [2], etc. matching candidate numbers above
 - REQUIRED: at least four in-text citations, mixing protein-specific and objective/results-relevant papers when both exist
 - Cite in increasing order of first mention; every cited paper must be discussed
-- Do NOT invent Figure or Table numbers (no "Figure 1", "Table S1", etc.) — plots are numbered separately in the HTML report
+- Do NOT invent Figure or Table numbers (no "Figure 1", "Table S1", "Figure S3", etc.) — plots are numbered separately in the HTML report
+- Use only the simulation length stated in the research objective or the analysis results. Do not invent a longer trajectory.
+- Quote numeric results only when they appear in the simulation findings or analysis summary above
+- Name the simulation when you quote a value. Do not present one system's RMSD, RMSF, Rg, or pocket distance as the result for every system.
+- Write complete sentences. Do not stop a sentence at a citation.
 - Do NOT include a "References" subsection or section headers — output only the review paragraphs"""
 
         try:
@@ -2359,6 +2369,29 @@ No need to specify image paths in tool_params - they're extracted from the analy
             cleaned = re.sub(r'^#{1,3}\s+.*\n?', '', cleaned, flags=re.MULTILINE).strip()
             if len(cleaned) < 80:
                 logger.warning("Literature review too short, using fallback")
+                return None
+            from src.reporter.claim_grounding import (
+                build_grounded_literature_review,
+                misattributed_global_claims,
+                ungrounded_measurements,
+            )
+            bad = ungrounded_measurements(
+                cleaned,
+                analysis_data=analysis_data,
+                goal=objective,
+                extra_texts=[findings_focus, analysis_text],
+            )
+            bad.extend(misattributed_global_claims(cleaned, analysis_data))
+            if bad:
+                logger.warning(
+                    "Literature review quoted values absent from the analysis (%s); "
+                    "using the grounded summary",
+                    ", ".join(bad[:8]),
+                )
+                if is_combined:
+                    return build_grounded_literature_review(
+                        analysis_data, literature_refs, goal=objective
+                    )
                 return None
             logger.info("Generated contextual literature review (%d chars)", len(cleaned))
             return cleaned
@@ -2471,6 +2504,10 @@ No need to specify image paths in tool_params - they're extracted from the analy
 - Prefer citing papers already appropriate for the Literature Review; introduce citations in increasing order of first mention in THIS section
 - Do not cite a paper unless you discuss its finding in the prose
 - End with concise implications and suggested follow-up experiments or simulations
+- Use only the simulation length stated in the research objective. Do not invent a longer trajectory.
+- Name the simulation when you quote a value. Do not present one system's result as the result for every system.
+- Do NOT invent Figure or Table numbers.
+- Write complete sentences. Do not stop a sentence at a citation.
 - Do NOT include section headers — output only the impression paragraphs"""
 
         try:
@@ -2485,6 +2522,24 @@ No need to specify image paths in tool_params - they're extracted from the analy
             cleaned = re.sub(r'^#{1,3}\s+.*\n?', '', cleaned, flags=re.MULTILINE).strip()
             if len(cleaned) < 120:
                 logger.warning("Combined final impression too short, using fallback")
+                return fallback
+            from src.reporter.claim_grounding import (
+                misattributed_global_claims,
+                ungrounded_measurements,
+            )
+            bad = ungrounded_measurements(
+                cleaned,
+                analysis_data=analysis_data,
+                goal=user_goal,
+                extra_texts=[analysis_text, fallback],
+            )
+            bad.extend(misattributed_global_claims(cleaned, analysis_data))
+            if bad:
+                logger.warning(
+                    "Combined final impression quoted values absent from the analysis (%s); "
+                    "using the rule-based synthesis",
+                    ", ".join(bad[:8]),
+                )
                 return fallback
             logger.info("Generated combined final impression (%d chars)", len(cleaned))
             return cleaned
@@ -2714,6 +2769,8 @@ No need to specify image paths in tool_params - they're extracted from the analy
 - Write in scientific prose, suitable for a report
 - Cite relevant literature using bracket notation like [1], [2], [3] corresponding to the reference numbers above
 - Do NOT invent Figure or Table numbers — cite only figures listed above
+- Use only the simulation length stated in the research objective or the analysis results. Do not invent a longer trajectory.
+- Write complete sentences. Do not stop a sentence at a citation.
 - Do NOT include section headers or titles — just the text content"""
 
         try:

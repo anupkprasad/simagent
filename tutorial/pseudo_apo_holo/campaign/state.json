@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "timestamp": "2026-11-17T15:38:01.110223",
+  "timestamp": "2026-12-18T15:03:23.143088",
   "workflow_status": "completed",
-  "spec_hash": "e41330008391a2ad",
+  "spec_hash": "614c8b9cc6500ac0",
   "mode": "apo_holo",
   "family_modular": false,
   "n_systems": 4,
@@ -23,16 +23,16 @@
   },
   "required_feature_columns": [],
   "required_calculations": [
-    "calculate_rmsf",
-    "calculate_rmsd",
     "calculate_radius_of_gyration",
-    "calculate_dccm"
+    "calculate_dccm",
+    "calculate_rmsf",
+    "calculate_rmsd"
   ],
   "pin_tools": [
-    "calculate_rmsf",
-    "calculate_rmsd",
     "calculate_radius_of_gyration",
-    "calculate_dccm"
+    "calculate_dccm",
+    "calculate_rmsf",
+    "calculate_rmsd"
   ],
   "campaign_spec": {
     "mode": "apo_holo",
@@ -46,24 +46,6 @@
     "family_modular": false,
     "analysis_recipe": {
       "steps": [
-        {
-          "name": "Per-residue RMSF",
-          "tool_name": "calculate_rmsf",
-          "description": "",
-          "tool_params": {
-            "output_file": "rmsf.dat"
-          },
-          "reason": "Soft pin from requested metrics"
-        },
-        {
-          "name": "Backbone RMSD",
-          "tool_name": "calculate_rmsd",
-          "description": "",
-          "tool_params": {
-            "output_file": "rmsd.dat"
-          },
-          "reason": "Soft pin from requested metrics"
-        },
         {
           "name": "Radius of gyration",
           "tool_name": "calculate_radius_of_gyration",
@@ -79,6 +61,24 @@
           "description": "",
           "tool_params": {
             "output_file": "dccm.dat"
+          },
+          "reason": "Soft pin from requested metrics"
+        },
+        {
+          "name": "Per-residue RMSF",
+          "tool_name": "calculate_rmsf",
+          "description": "",
+          "tool_params": {
+            "output_file": "rmsf.dat"
+          },
+          "reason": "Soft pin from requested metrics"
+        },
+        {
+          "name": "Backbone RMSD",
+          "tool_name": "calculate_rmsd",
+          "description": "",
+          "tool_params": {
+            "output_file": "rmsd.dat"
           },
           "reason": "Soft pin from requested metrics"
         }
@@ -122,16 +122,16 @@
       "min_complete_fraction": 0.85
     },
     "pin_tools": [
-      "calculate_rmsf",
-      "calculate_rmsd",
       "calculate_radius_of_gyration",
-      "calculate_dccm"
+      "calculate_dccm",
+      "calculate_rmsf",
+      "calculate_rmsd"
     ],
     "required_calculations": [
-      "calculate_rmsf",
-      "calculate_rmsd",
       "calculate_radius_of_gyration",
-      "calculate_dccm"
+      "calculate_dccm",
+      "calculate_rmsf",
+      "calculate_rmsd"
     ],
     "pin_pre_tools": [],
     "required_shared_setup": [],

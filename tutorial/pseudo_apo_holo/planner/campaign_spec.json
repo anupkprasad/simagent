@@ -11,24 +11,6 @@
   "analysis_recipe": {
     "steps": [
       {
-        "name": "Per-residue RMSF",
-        "tool_name": "calculate_rmsf",
-        "description": "",
-        "tool_params": {
-          "output_file": "rmsf.dat"
-        },
-        "reason": "Soft pin from requested metrics"
-      },
-      {
-        "name": "Backbone RMSD",
-        "tool_name": "calculate_rmsd",
-        "description": "",
-        "tool_params": {
-          "output_file": "rmsd.dat"
-        },
-        "reason": "Soft pin from requested metrics"
-      },
-      {
         "name": "Radius of gyration",
         "tool_name": "calculate_radius_of_gyration",
         "description": "",
@@ -43,6 +25,24 @@
         "description": "",
         "tool_params": {
           "output_file": "dccm.dat"
+        },
+        "reason": "Soft pin from requested metrics"
+      },
+      {
+        "name": "Per-residue RMSF",
+        "tool_name": "calculate_rmsf",
+        "description": "",
+        "tool_params": {
+          "output_file": "rmsf.dat"
+        },
+        "reason": "Soft pin from requested metrics"
+      },
+      {
+        "name": "Backbone RMSD",
+        "tool_name": "calculate_rmsd",
+        "description": "",
+        "tool_params": {
+          "output_file": "rmsd.dat"
         },
         "reason": "Soft pin from requested metrics"
       }
@@ -86,16 +86,16 @@
     "min_complete_fraction": 0.85
   },
   "pin_tools": [
-    "calculate_rmsf",
-    "calculate_rmsd",
     "calculate_radius_of_gyration",
-    "calculate_dccm"
+    "calculate_dccm",
+    "calculate_rmsf",
+    "calculate_rmsd"
   ],
   "required_calculations": [
-    "calculate_rmsf",
-    "calculate_rmsd",
     "calculate_radius_of_gyration",
-    "calculate_dccm"
+    "calculate_dccm",
+    "calculate_rmsf",
+    "calculate_rmsd"
   ],
   "pin_pre_tools": [],
   "required_shared_setup": [],

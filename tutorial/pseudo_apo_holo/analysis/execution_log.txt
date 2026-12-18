@@ -191,3 +191,458 @@ Parameters: {
 ⚠ Retry 2/2: None
 ✗ Max retries (2) exceeded
 ✗ Failed after 3 attempts: Failed to execute
+
+========================================================================
+ANALYSIS EXECUTION — 2026-12-18T14:54:47
+Task: Original study goal:
+I want to study the effect of ATP binding on protein dynamics for these four
+PDBs — p21860.pdb, q8iv63.pdb, q8nb16.pdb, and q8wz42.pdb — which are available
+in the current working directory. Each PDB has protein + ATP + Mg.
+
+Please preprocess and set up MD simulations for 1 ns for all PDBs with two
+component cases per structure:
+  1. Protein only (apo)
+  2. Protein + ATP + Mg (holo)
+for a total of eight simulations. Once setups are done, submit the jobs to HPC.
+
+The proteins are human pseudokinases (UniProt id : name):
+  p21860: ERBB3, q8iv63: VRK3, q8nb16: MLKL, q8wz42: TITIN.
+
+Force field AMBER99SB-ILDN, TIP3P water, 310 K, 1 bar, 0.15 M NaCl.
+
+For each system compute:
+  (1) backbone RMSD over time,
+  (2) per-residue RMSF (and an RMSF bar plot near the active-site region,
+      residues 150–200 when present),
+  (3) radius of gyration,
+  (4) COM distance between bound ATP and the catalytic pocket (pocket =
+      protein atoms within 5 Å of ATP at frame 0) for holo systems,
+  (5) Cα DCCM, including apo vs holo DCCM differences where both cases exist,
+  (6) DSSP time evolution for the whole protein and the active-site region
+      (residues 150–200 when present).
+
+After per-simulation analysis, generate comparative overlay plots and
+statistical tables across all systems. In the reporter, retrieve relevant
+literature for each named protein focusing on activation-loop conformations,
+allosteric regulation, and MD or experimental dynamics, and correlate the
+simulation findings with that literature in the final report.
+
+Post-combined (compare / overlay / family report after all sims) plan from master planner:
+Perform only the combined cross-simulation analysis requested by the user across these completed trajectories: p21860, p21860_ATP_MG, q8iv63, q8iv63_ATP_MG, q8nb16, q8nb16_ATP_MG, q8wz42, q8wz42_ATP_MG. Compare the requested metrics across systems, generate aggregate plots or tables only when they support the stated goal, and avoid adding unrelated calculations. Produce a consolidated report that explains shared trends, meaningful differences, and limitations.
+Original study goal for reference:
+I want to study the effect of ATP binding on protein dynamics for these four
+PDBs — p21860.pdb, q8iv63.pdb, q8nb16.pdb, and q8wz42.pdb — which are available
+in the current working directory. Each PDB has protein + ATP + Mg.
+
+Please preprocess and set up MD simulations for 1 ns for all PDBs with two
+component cases per structure:
+  1. Protein only (apo)
+  2. Protein + ATP + Mg (holo)
+for a total of eight simulations. Once setups are done, submit the jobs to HPC.
+
+The proteins are human pseudokinases (UniProt id : name):
+  p21860: ERBB3, q8iv63: VRK3, q8nb16: MLKL, q8wz42: TITIN.
+
+Force field AMBER99SB-ILDN, TIP3P water, 310 K, 1 bar, 0.15 M NaCl.
+
+For each system compute:
+  (1) backbone RMSD over time,
+  (2) per-residue RMSF (and an RMSF bar plot near the active-site region,
+      residues 150–200 when present),
+  (3) radius of gyration,
+  (4) COM distance between bound ATP and the catalytic pocket (pocket =
+      protein atoms within 5 Å of ATP at frame 0) for holo systems,
+  (5) Cα DCCM, including apo vs holo DCCM differences where both cases exist,
+  (6) DSSP time evolution for the whole protein and the active-site region
+      (residues 150–200 when present).
+
+After per-simulation analysis, generate comparative overlay plots and
+statistical tables across all systems. In the reporter, retrieve relevant
+literature for each named protein focusing on activation-loop conformations,
+allosteric regulation, and MD or experimental dynamics, and correlate the
+simulation findings with that literature in the final report.
+
+Use existing per-simulation analysis outputs under each sim's analysis/ directory (prefer analysis/avg/ when multi-rep). Prefer run_combined_analysis / plot_combined_overlay over recalculating metrics from trajectories. Plan ONLY metrics and deliverables explicitly requested — do not add classification, clustering, ligand RMSF, DCCM, or other extras unless the goal asks for them.
+Success: True
+Plan steps:
+  1. run_combined_analysis: Combined RMSD/RMSF/RG
+  2. run_combined_com_distance_analysis: COM Distance Overlay (Holo only)
+  3. compute_comparison_table: COM Distance Statistics
+  4. run_combined_dccm_apo_holo_analysis: DCCM Apo vs Holo Comparison
+  5. run_combined_rmsf_segment_apo_holo_analysis: Active‑Site RMSF Bar Plot (Apo vs Holo)
+  6. analyze_secondary_structure: DSSP Whole‑Protein Analysis
+  7. analyze_secondary_structure: DSSP Active‑Site Analysis
+  8. plot_combined_overlay: Overlay DSSP Whole‑Protein
+  9. plot_combined_overlay: Overlay DSSP Active‑Site
+
+
+--- Step 1: Combined RMSD/RMSF/RG ---
+Description: Generate overlay plots and statistics for backbone RMSD, per‑residue RMSF, and radius of gyration for all eight simulations.
+Tool: run_combined_analysis
+Reason: Provides the core dynamic metrics and their overlay plots for all systems.
+Parameters: {
+  "sim_dirs": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42_ATP_MG"
+  ],
+  "labels": [
+    "p21860",
+    "p21860_ATP_MG",
+    "q8iv63",
+    "q8iv63_ATP_MG",
+    "q8nb16",
+    "q8nb16_ATP_MG",
+    "q8wz42",
+    "q8wz42_ATP_MG"
+  ],
+  "working_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis",
+  "metrics": [
+    "rg",
+    "rmsd",
+    "rmsf"
+  ],
+  "base_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo",
+  "pdb_files": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb"
+  ]
+}
+✓ Success: Step completed
+
+--- Step 2: COM Distance Overlay (Holo only) ---
+Description: Overlay the ATP–catalytic pocket COM distance time series for the four holo simulations.
+Tool: run_combined_com_distance_analysis
+Reason: Shows how ATP binding affects the distance to the catalytic pocket across proteins.
+Parameters: {
+  "sim_dirs": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42_ATP_MG"
+  ],
+  "labels": [
+    "p21860",
+    "p21860_ATP_MG",
+    "q8iv63",
+    "q8iv63_ATP_MG",
+    "q8nb16",
+    "q8nb16_ATP_MG",
+    "q8wz42",
+    "q8wz42_ATP_MG"
+  ],
+  "working_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis",
+  "base_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo",
+  "pdb_files": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb"
+  ]
+}
+✓ Success: Step completed
+
+--- Step 3: COM Distance Statistics ---
+Description: Compute mean, std, min, max for the COM distance time series of the holo simulations.
+Tool: compute_comparison_table
+Reason: Provides quantitative comparison of the COM distance metric.
+Parameters: {
+  "data_files": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/com_distance.csv",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/com_distance.csv",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/com_distance.csv",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/com_distance.csv"
+  ],
+  "labels": [
+    "p21860",
+    "p21860_ATP_MG",
+    "q8iv63",
+    "q8iv63_ATP_MG",
+    "q8nb16",
+    "q8nb16_ATP_MG",
+    "q8wz42",
+    "q8wz42_ATP_MG"
+  ],
+  "output_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/com_distance_stats.csv",
+  "working_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis",
+  "sim_dirs": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42_ATP_MG"
+  ],
+  "base_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo",
+  "pdb_files": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb"
+  ]
+}
+⚠ Retry 1/2: data_files and labels must have the same length
+⚠ Retry 2/2: data_files and labels must have the same length
+✗ Max retries (2) exceeded
+✗ Failed after 3 attempts: data_files and labels must have the same length
+
+--- Step 4: DCCM Apo vs Holo Comparison ---
+Description: Generate DCCM heatmaps for each protein in apo and holo form and the Δ matrix.
+Tool: run_combined_dccm_apo_holo_analysis
+Reason: Visualises how ATP binding alters correlated motions.
+Parameters: {
+  "sim_dirs": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42_ATP_MG"
+  ],
+  "labels": [
+    "p21860",
+    "p21860_ATP_MG",
+    "q8iv63",
+    "q8iv63_ATP_MG",
+    "q8nb16",
+    "q8nb16_ATP_MG",
+    "q8wz42",
+    "q8wz42_ATP_MG"
+  ],
+  "working_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis",
+  "base_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo",
+  "pdb_files": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb"
+  ]
+}
+✓ Success: Generated 4 per-protein DCCM apo/holo plot(s)
+
+--- Step 5: Active‑Site RMSF Bar Plot (Apo vs Holo) ---
+Description: Overlay per‑residue RMSF bars for residues 150–200, comparing apo and holo for each protein.
+Tool: run_combined_rmsf_segment_apo_holo_analysis
+Reason: Highlights local flexibility changes in the activation‑loop region.
+Parameters: {
+  "sim_dirs": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42_ATP_MG"
+  ],
+  "labels": [
+    "p21860",
+    "p21860_ATP_MG",
+    "q8iv63",
+    "q8iv63_ATP_MG",
+    "q8nb16",
+    "q8nb16_ATP_MG",
+    "q8wz42",
+    "q8wz42_ATP_MG"
+  ],
+  "working_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis",
+  "segments": [
+    {
+      "start": 150,
+      "end": 200
+    }
+  ],
+  "base_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo",
+  "pdb_files": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb"
+  ]
+}
+⚠ Retry 1/2: Tool execution error: 'residue_start'
+⚠ Retry 2/2: Tool execution error: 'residue_start'
+✗ Max retries (2) exceeded
+✗ Failed after 3 attempts: Tool execution error: 'residue_start'
+
+--- Step 6: DSSP Whole‑Protein Analysis ---
+Description: Compute DSSP time evolution for the entire protein for each simulation.
+Tool: analyze_secondary_structure
+Reason: Provides the baseline secondary‑structure dynamics.
+Parameters: {
+  "topology_file": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/p21860.pdb",
+  "trajectory_file": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/md.xtc",
+  "output_prefix": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_whole",
+  "working_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis"
+}
+⚠ Retry 1/2: Trajectory file not found: /home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/md.xtc
+⚠ Retry 2/2: Trajectory file not found: /home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/md.xtc
+✗ Max retries (2) exceeded
+✗ Failed after 3 attempts: Trajectory file not found: /home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/md.xtc
+
+--- Step 7: DSSP Active‑Site Analysis ---
+Description: Compute DSSP time evolution for residues 150–200 for each simulation.
+Tool: analyze_secondary_structure
+Reason: Captures local secondary‑structure changes in the activation loop.
+Parameters: {
+  "topology_file": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/p21860.pdb",
+  "trajectory_file": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/md.xtc",
+  "selection": "resid 150:200",
+  "output_prefix": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_active",
+  "working_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis"
+}
+⚠ Retry 1/2: Trajectory file not found: /home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/md.xtc
+⚠ Retry 2/2: Trajectory file not found: /home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/md.xtc
+✗ Max retries (2) exceeded
+✗ Failed after 3 attempts: Trajectory file not found: /home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/md.xtc
+
+--- Step 8: Overlay DSSP Whole‑Protein ---
+Description: Overlay the DSSP time series for the whole protein across all simulations.
+Tool: plot_combined_overlay
+Reason: Allows direct visual comparison of global secondary‑structure dynamics.
+Parameters: {
+  "data_files": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_whole.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_whole.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_whole.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_whole.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_whole.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_whole.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_whole.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_whole.dat"
+  ],
+  "labels": [
+    "p21860",
+    "p21860_ATP_MG",
+    "q8iv63",
+    "q8iv63_ATP_MG",
+    "q8nb16",
+    "q8nb16_ATP_MG",
+    "q8wz42",
+    "q8wz42_ATP_MG"
+  ],
+  "output_file": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_whole_overlay.png",
+  "working_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis",
+  "title": "Secondary\u2011structure evolution (whole protein)",
+  "ylabel": "Percentage",
+  "sim_dirs": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42_ATP_MG"
+  ],
+  "base_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo",
+  "pdb_files": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb"
+  ]
+}
+⚠ Retry 1/2: No plottable data in any input file
+⚠ Retry 2/2: No plottable data in any input file
+✗ Max retries (2) exceeded
+✗ Failed after 3 attempts: No plottable data in any input file
+
+--- Step 9: Overlay DSSP Active‑Site ---
+Description: Overlay the DSSP time series for residues 150–200 across all simulations.
+Tool: plot_combined_overlay
+Reason: Shows how ATP binding influences the local secondary‑structure dynamics.
+Parameters: {
+  "data_files": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_active.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_active.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_active.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_active.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_active.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_active.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_active.dat",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_active.dat"
+  ],
+  "labels": [
+    "p21860",
+    "p21860_ATP_MG",
+    "q8iv63",
+    "q8iv63_ATP_MG",
+    "q8nb16",
+    "q8nb16_ATP_MG",
+    "q8wz42",
+    "q8wz42_ATP_MG"
+  ],
+  "output_file": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dssp_active_overlay.png",
+  "working_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis",
+  "title": "Secondary\u2011structure evolution (residues 150\u2013200)",
+  "ylabel": "Percentage",
+  "sim_dirs": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16_ATP_MG",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42_ATP_MG"
+  ],
+  "base_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo",
+  "pdb_files": [
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb",
+    "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42.pdb"
+  ]
+}
+⚠ Retry 1/2: No plottable data in any input file
+⚠ Retry 2/2: No plottable data in any input file
+✗ Max retries (2) exceeded
+✗ Failed after 3 attempts: No plottable data in any input file
+✓ Post-hoc plot: dccm_apo_holo_p21860.png
+✓ Post-hoc plot: dccm_apo_holo_q8iv63.png
+✓ Post-hoc plot: dccm_apo_holo_q8nb16.png
+✓ Post-hoc plot: dccm_apo_holo_q8wz42.png

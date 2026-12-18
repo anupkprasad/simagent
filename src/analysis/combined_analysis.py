@@ -1692,9 +1692,24 @@ def _ensure_dccm_csv(sim_dir: str) -> Optional[str]:
     directly from the simulation's wrapped trajectory + topology.
     """
     analysis_dir = Path(sim_dir) / "analysis"
+    preferred = []
+    label = Path(sim_dir).name.lower()
+    if "apo" in label and "holo" not in label:
+        preferred.append("dccm_apo.csv")
+    if any(token in label for token in ("holo", "atp", "ligand")):
+        preferred.append("dccm_holo.csv")
+    preferred.append("dccm.csv")
+    for name in preferred:
+        candidate = analysis_dir / name
+        if candidate.is_file() and candidate.stat().st_size > 0:
+            return str(candidate)
     for root in (analysis_dir, Path(sim_dir)):
         if root.is_dir():
             for p in sorted(root.rglob("dccm*.csv")):
+                # A holo folder may also store the apo copy. Prefer the
+                # matrix that belongs to this simulation.
+                if p.name == "dccm_apo.csv" and "dccm_holo.csv" in preferred:
+                    continue
                 return str(p)
 
     topo, traj = _find_sim_traj_topology(sim_dir)

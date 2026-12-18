@@ -1,0 +1,26 @@
+
+DSSP Secondary Structure Analysis Summary
+==========================================
+
+Trajectory Information:
+  - Topology: tutorial/pseudo_apo_holo/q8iv63_ATP_MG/hpc/md.tpr
+  - Trajectory: tutorial/pseudo_apo_holo/q8iv63_ATP_MG/hpc/mdWrap.xtc
+  - Selection: protein and resid 150:200
+  - Frames analyzed: 11
+  - Residues analyzed: 51
+
+Average Secondary Structure Content:
+  - α-helix      (H):  14.26% ±  3.35%
+  - β-strand     (E):   1.60% ±  2.62%
+  - 3-helix      (G):   0.00% ±  0.00%
+  - π-helix      (I):   0.00% ±  0.00%
+  - Turn         (T):   0.00% ±  0.00%
+  - Bend         (S):   0.00% ±  0.00%
+  - β-bridge     (B):   0.00% ±  0.00%
+  - Coil         (-):  84.14% ±  4.98%
+
+Output Files:
+  - raw_data       : tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/dssp_150to200_raw_data.dat
+  - percentages    : tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/dssp_150to200_percentages.dat
+  - heatmap        : tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/dssp_150to200_heatmap.png
+  - timeseries     : tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/dssp_150to200_timeseries.png

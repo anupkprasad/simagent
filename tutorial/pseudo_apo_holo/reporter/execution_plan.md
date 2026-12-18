@@ -1,30 +1,30 @@
 # Reporter Execution Plan
 
-**Generated:** 1794620123.3972933
+**Generated:** 1797623704.4174879
 
 ## LLM Reasoning
 
-The combined report must aggregate the analysis results and visualizations from all eight simulations (apo and holo for each of the four pseudokinases). The only required tool for this step is `generate_combined_html_report`. We will supply the exact simulation directories and labels as requested, include all overlay plot images that were produced by the analysis pipeline, and set the working directory to the reporter output directory (via `working_dir='.'`). No additional literature searching is necessary because the report will automatically harvest references from the individual simulation reporter artefacts. The report will focus on ATP‑binding effects, pseudokinase dynamics, and structural comparisons across the four proteins.
+To create a unified, self‑contained HTML report that compares all eight MD simulations, I will invoke the `generate_combined_html_report` tool with the eight simulation directories and labels as supplied. The overlay plots will be embedded, the analysis summaries automatically parsed, and the final report will include the requested comparative visualisations and a concise literature context. No additional clustering or classification steps are needed because the required plots are already provided. Literature search is optional, so I will leave the `literature_queries` empty.
 
 ## Overview
 
-A single HTML page that overlays RMSD, RMSF, radius of gyration, COM distance, and DSSP plots for apo versus holo states, compares all four pseudokinases, and contextualizes the findings with literature on activation-loop conformations and allosteric regulation.
+A single HTML document summarising backbone RMSD, RMSF, radius of gyration, COM distance, DCCM, and DSSP for human pseudokinases ERBB3, VRK3, MLKL, and TITIN in apo and holo forms, with overlay plots and a high‑level discussion of ATP‑binding effects.
 
 ## Report Focus
 
-- ATP binding effects on protein dynamics
-- pseudokinase structural comparison
-- activation-loop conformations
+- ATP Binding Effects
+- Protein Dynamics
+- MD Analysis
 
 ## Execution Steps (1 steps)
 
-### Step 1: Generate combined HTML report
+### Step 1: Generate Combined HTML Report
 
 **Tool:** `generate_combined_html_report`
 
-**Description:** Creates a self‑contained HTML report that embeds all overlay plots, pulls per‑simulation analysis summaries, and incorporates literature references.
+**Description:** Generate a comprehensive comparison report for the eight MD simulations.
 
-**Reason:** The generate_combined_html_report tool will read the analysis_summary.jsonl files in each simulation directory, embed the overlay plots, and compile the final report.
+**Reason:** This is the core report‑generation step required by the task.
 
 **Parameters:**
 ```json
@@ -53,14 +53,25 @@ A single HTML page that overlays RMSD, RMSF, radius of gyration, COM distance, a
     "com_distance_overlay.png",
     "rg_overlay.png",
     "rmsd_overlay.png",
-    "rmsf_overlay.png"
+    "rmsf_overlay.png",
+    "dccm_apo_holo_p21860_panels.png",
+    "dccm_apo_holo_q8iv63_panels.png",
+    "dccm_apo_holo_q8nb16_panels.png",
+    "dccm_apo_holo_q8wz42_panels.png",
+    "dssp_activation_loop_erbb3.png",
+    "dssp_activation_loop_erbb3_atp_mg.png",
+    "dssp_activation_loop_mlkl.png",
+    "dssp_activation_loop_mlkl_atp_mg.png",
+    "dssp_activation_loop_titin.png",
+    "dssp_activation_loop_titin_atp_mg.png",
+    "dssp_activation_loop_vrk3.png",
+    "dssp_activation_loop_vrk3_atp_mg.png"
   ],
   "working_dir": ".",
   "output_file": "combined_report.html",
-  "title": "Human Pseudokinase ATP Binding Dynamics Comparison",
-  "enriched_prompt": "User goal: Study the effect of ATP binding on protein dynamics for human pseudokinases.",
-  "user_goal": "I want to study the effect of ATP binding on protein dynamics for these four PDBs ...",
-  "protein_name": "Human pseudokinases"
+  "title": "Combined MD Analysis of Human Pseudokinase ATP Binding Effects",
+  "enriched_prompt": "Study the effect of ATP binding on protein dynamics for four human pseudokinases (ERBB3, VRK3, MLKL, TITIN) in apo and holo states, using 1\u2011ns MD simulations with AMBER99SB-ILDN and TIP3P water, analysing RMSD, RMSF, radius of gyration, COM distance, DCCM, and DSSP, and correlating findings with literature.",
+  "user_goal": "I want to study the effect of ATP binding on protein dynamics for these four PDBs ... and correlate the simulation findings with that literature in the final report."
 }
 ```
 

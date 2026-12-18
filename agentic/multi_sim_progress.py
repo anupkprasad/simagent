@@ -1495,6 +1495,24 @@ def _combined_analysis_done_on_disk(
     if not analysis_dir.is_dir():
         return False
 
+    goal_bits = []
+    if state:
+        for key in ("user_goal_original", "user_goal", "master_enriched_prompt"):
+            if state.get(key):
+                goal_bits.append(str(state.get(key)))
+    goal_file = base / "goal.txt"
+    if goal_file.is_file():
+        try:
+            goal_bits.append(goal_file.read_text(encoding="utf-8", errors="ignore"))
+        except OSError:
+            pass
+    goal_text = "\n".join(goal_bits).lower()
+    if "dccm" in goal_text and ("apo" in goal_text or "holo" in goal_text):
+        panels = list(analysis_dir.glob("dccm_apo_holo_*panels*.png"))
+        panels += list(analysis_dir.glob("dccm_apo_holo_*heatmap*.png"))
+        if len(panels) < 1:
+            return False
+
     expected_labels = _expected_combined_labels(state)
     if not expected_labels and state:
         expected_labels = [

@@ -492,3 +492,105 @@
     ]
   }
 }
+---
+{
+  "timestamp": "2026-12-18, Time 19:53:15",
+  "analysis_type": "DSSP_SecondaryStructure",
+  "statistics": {
+    "n_frames": 11,
+    "n_residues": 51,
+    "avg_helix_percent": 14.26,
+    "avg_sheet_percent": 1.604,
+    "avg_turn_percent": 0.0,
+    "avg_coil_percent": 84.135,
+    "helix_stability_std": 3.354,
+    "sheet_stability_std": 2.62
+  },
+  "files": {
+    "topology": "tutorial/pseudo_apo_holo/q8iv63_ATP_MG/hpc/md.tpr",
+    "trajectory": "tutorial/pseudo_apo_holo/q8iv63_ATP_MG/hpc/mdWrap.xtc",
+    "raw_data": "tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/dssp_150to200_raw_data.dat",
+    "percentages": "tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/dssp_150to200_percentages.dat",
+    "heatmap": "tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/dssp_150to200_heatmap.png",
+    "timeseries": "tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/dssp_150to200_timeseries.png",
+    "summary": "tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/dssp_150to200_summary.txt"
+  },
+  "metadata": {
+    "selection": "protein and resid 150:200",
+    "dssp_codes_used": [
+      "H",
+      "B",
+      "E",
+      "G",
+      "I",
+      "T",
+      "S",
+      "-"
+    ],
+    "most_stable_helix_residues": [
+      {
+        "residue_id": 45,
+        "most_common_ss": "H",
+        "persistence_percent": 100.0,
+        "n_transitions": 0
+      },
+      {
+        "residue_id": 46,
+        "most_common_ss": "H",
+        "persistence_percent": 100.0,
+        "n_transitions": 0
+      },
+      {
+        "residue_id": 47,
+        "most_common_ss": "H",
+        "persistence_percent": 100.0,
+        "n_transitions": 0
+      },
+      {
+        "residue_id": 48,
+        "most_common_ss": "H",
+        "persistence_percent": 100.0,
+        "n_transitions": 0
+      },
+      {
+        "residue_id": 21,
+        "most_common_ss": "H",
+        "persistence_percent": 81.818,
+        "n_transitions": 1
+      }
+    ],
+    "most_stable_sheet_residues": [],
+    "most_flexible_residues": [
+      {
+        "residue_id": 20,
+        "most_common_ss": "-",
+        "persistence_percent": 72.727,
+        "n_transitions": 1
+      },
+      {
+        "residue_id": 24,
+        "most_common_ss": "-",
+        "persistence_percent": 72.727,
+        "n_transitions": 1
+      },
+      {
+        "residue_id": 25,
+        "most_common_ss": "-",
+        "persistence_percent": 72.727,
+        "n_transitions": 1
+      },
+      {
+        "residue_id": 49,
+        "most_common_ss": "-",
+        "persistence_percent": 72.727,
+        "n_transitions": 1
+      },
+      {
+        "residue_id": 13,
+        "most_common_ss": "-",
+        "persistence_percent": 81.818,
+        "n_transitions": 1
+      }
+    ]
+  }
+}

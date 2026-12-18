@@ -313,3 +313,709 @@
     ]
   }
 }
+---
+{
+  "timestamp": "2026-12-18, Time 19:54:36",
+  "analysis_type": "Combined RG",
+  "statistics": {
+    "p21860": {
+      "mean": 18.672,
+      "std": 0.142,
+      "min": 18.37,
+      "max": 18.888
+    },
+    "p21860_ATP_MG": {
+      "mean": 18.729,
+      "std": 0.152,
+      "min": 18.345,
+      "max": 18.899
+    },
+    "q8iv63": {
+      "mean": 19.739,
+      "std": 0.102,
+      "min": 19.523,
+      "max": 19.898
+    },
+    "q8iv63_ATP_MG": {
+      "mean": 19.95,
+      "std": 0.152,
+      "min": 19.496,
+      "max": 20.083
+    },
+    "q8nb16": {
+      "mean": 19.382,
+      "std": 0.106,
+      "min": 19.26,
+      "max": 19.584
+    },
+    "q8nb16_ATP_MG": {
+      "mean": 19.559,
+      "std": 0.092,
+      "min": 19.326,
+      "max": 19.651
+    },
+    "q8wz42": {
+      "mean": 19.292,
+      "std": 0.114,
+      "min": 19.091,
+      "max": 19.469
+    },
+    "q8wz42_ATP_MG": {
+      "mean": 19.451,
+      "std": 0.122,
+      "min": 19.117,
+      "max": 19.62
+    }
+  },
+  "files": {
+    "overlay_plot": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/rg_overlay.png",
+    "stats_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/rg_stats.csv"
+  },
+  "metadata": {
+    "simulations": [
+      "p21860",
+      "p21860_ATP_MG",
+      "q8iv63",
+      "q8iv63_ATP_MG",
+      "q8nb16",
+      "q8nb16_ATP_MG",
+      "q8wz42",
+      "q8wz42_ATP_MG"
+    ],
+    "n_simulations": 8,
+    "metric": "rg"
+  }
+}
+---
+{
+  "timestamp": "2026-12-18, Time 19:54:36",
+  "analysis_type": "Combined RMSD",
+  "statistics": {
+    "p21860": {
+      "mean": 1.289,
+      "std": 0.421,
+      "min": 0.0,
+      "max": 1.653
+    },
+    "p21860_ATP_MG": {
+      "mean": 1.361,
+      "std": 0.484,
+      "min": 0.0,
+      "max": 1.843
+    },
+    "q8iv63": {
+      "mean": 1.33,
+      "std": 0.479,
+      "min": 0.0,
+      "max": 1.865
+    },
+    "q8iv63_ATP_MG": {
+      "mean": 1.388,
+      "std": 0.469,
+      "min": 0.0,
+      "max": 1.825
+    },
+    "q8nb16": {
+      "mean": 1.399,
+      "std": 0.494,
+      "min": 0.0,
+      "max": 1.748
+    },
+    "q8nb16_ATP_MG": {
+      "mean": 1.346,
+      "std": 0.443,
+      "min": 0.0,
+      "max": 1.712
+    },
+    "q8wz42": {
+      "mean": 1.013,
+      "std": 0.332,
+      "min": 0.0,
+      "max": 1.249
+    },
+    "q8wz42_ATP_MG": {
+      "mean": 0.901,
+      "std": 0.313,
+      "min": 0.0,
+      "max": 1.243
+    }
+  },
+  "files": {
+    "overlay_plot": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/rmsd_overlay.png",
+    "stats_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/rmsd_stats.csv"
+  },
+  "metadata": {
+    "simulations": [
+      "p21860",
+      "p21860_ATP_MG",
+      "q8iv63",
+      "q8iv63_ATP_MG",
+      "q8nb16",
+      "q8nb16_ATP_MG",
+      "q8wz42",
+      "q8wz42_ATP_MG"
+    ],
+    "n_simulations": 8,
+    "metric": "rmsd"
+  }
+}
+---
+{
+  "timestamp": "2026-12-18, Time 19:54:36",
+  "analysis_type": "Combined RMSF",
+  "statistics": {
+    "p21860": {
+      "mean": 0.776,
+      "std": 0.29,
+      "min": 0.333,
+      "max": 2.101
+    },
+    "p21860_ATP_MG": {
+      "mean": 0.749,
+      "std": 0.354,
+      "min": 0.321,
+      "max": 2.397
+    },
+    "q8iv63": {
+      "mean": 0.834,
+      "std": 0.482,
+      "min": 0.296,
+      "max": 2.875
+    },
+    "q8iv63_ATP_MG": {
+      "mean": 0.773,
+      "std": 0.427,
+      "min": 0.292,
+      "max": 2.589
+    },
+    "q8nb16": {
+      "mean": 0.74,
+      "std": 0.384,
+      "min": 0.269,
+      "max": 2.861
+    },
+    "q8nb16_ATP_MG": {
+      "mean": 0.709,
+      "std": 0.302,
+      "min": 0.304,
+      "max": 2.256
+    },
+    "q8wz42": {
+      "mean": 0.639,
+      "std": 0.313,
+      "min": 0.281,
+      "max": 1.953
+    },
+    "q8wz42_ATP_MG": {
+      "mean": 0.597,
+      "std": 0.236,
+      "min": 0.246,
+      "max": 1.418
+    }
+  },
+  "files": {
+    "overlay_plot": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/rmsf_overlay.png",
+    "stats_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/rmsf_stats.csv"
+  },
+  "metadata": {
+    "simulations": [
+      "p21860",
+      "p21860_ATP_MG",
+      "q8iv63",
+      "q8iv63_ATP_MG",
+      "q8nb16",
+      "q8nb16_ATP_MG",
+      "q8wz42",
+      "q8wz42_ATP_MG"
+    ],
+    "n_simulations": 8,
+    "metric": "rmsf"
+  }
+}
+---
+{
+  "timestamp": "2026-12-18, Time 19:54:36",
+  "analysis_type": "Combined_Analysis_Overview",
+  "statistics": {
+    "n_plots": 3,
+    "n_tables": 3,
+    "n_skipped_metrics": 0
+  },
+  "files": {},
+  "metadata": {
+    "simulations": [
+      "p21860",
+      "p21860_ATP_MG",
+      "q8iv63",
+      "q8iv63_ATP_MG",
+      "q8nb16",
+      "q8nb16_ATP_MG",
+      "q8wz42",
+      "q8wz42_ATP_MG"
+    ],
+    "metrics_requested": [
+      "rg",
+      "rmsd",
+      "rmsf"
+    ],
+    "metrics_skipped": []
+  }
+}
+---
+{
+  "timestamp": "2026-12-18, Time 19:54:36",
+  "analysis_type": "Combined_COM_Distance",
+  "statistics": {
+    "p21860_ATP_MG": {
+      "mean": 2.103,
+      "std": 0.191,
+      "min": 1.853,
+      "max": 2.468
+    },
+    "q8iv63_ATP_MG": {
+      "mean": 3.098,
+      "std": 0.234,
+      "min": 2.667,
+      "max": 3.422
+    },
+    "q8nb16_ATP_MG": {
+      "mean": 2.266,
+      "std": 0.263,
+      "min": 1.839,
+      "max": 2.774
+    },
+    "q8wz42_ATP_MG": {
+      "mean": 5.353,
+      "std": 0.204,
+      "min": 5.114,
+      "max": 5.836
+    }
+  },
+  "files": {
+    "overlay_plot": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/com_distance_overlay.png",
+    "source_csv_files": [
+      "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860_ATP_MG/analysis/ligand_pocket_distance.csv",
+      "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/ligand_pocket_distance.csv",
+      "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16_ATP_MG/analysis/ligand_pocket_distance.csv",
+      "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42_ATP_MG/analysis/ligand_pocket_distance.csv"
+    ]
+  },
+  "metadata": {
+    "simulations": [
+      "p21860_ATP_MG",
+      "q8iv63_ATP_MG",
+      "q8nb16_ATP_MG",
+      "q8wz42_ATP_MG"
+    ],
+    "missing_simulations": [
+      "p21860",
+      "q8iv63",
+      "q8nb16",
+      "q8wz42"
+    ]
+  }
+}
+---
+{
+  "timestamp": "2026-12-18, Time 19:54:38",
+  "analysis_type": "DCCM_Difference",
+  "statistics": {
+    "n_residues_aligned": 258,
+    "mean_abs_delta": 0.348,
+    "max_delta": 1.489,
+    "min_delta": -1.411,
+    "n_pairs_above_threshold": 50
+  },
+  "files": {
+    "reference_dccm_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860/analysis/dccm.csv",
+    "compare_dccm_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860_ATP_MG/analysis/dccm.csv",
+    "delta_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_p21860.csv",
+    "heatmap_file": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_p21860_heatmap.png"
+  },
+  "metadata": {
+    "reference_label": "P21860 (Apo)",
+    "compare_label": "P21860 (Holo)",
+    "diff_threshold": 0.3,
+    "top_changed_pairs": [
+      {
+        "residue_i": 75,
+        "residue_j": 125,
+        "delta_correlation": 1.489
+      },
+      {
+        "residue_i": 75,
+        "residue_j": 123,
+        "delta_correlation": 1.463
+      },
+      {
+        "residue_i": 167,
+        "residue_j": 174,
+        "delta_correlation": -1.411
+      },
+      {
+        "residue_i": 31,
+        "residue_j": 158,
+        "delta_correlation": 1.403
+      },
+      {
+        "residue_i": 167,
+        "residue_j": 175,
+        "delta_correlation": -1.378
+      },
+      {
+        "residue_i": 76,
+        "residue_j": 125,
+        "delta_correlation": 1.355
+      },
+      {
+        "residue_i": 84,
+        "residue_j": 199,
+        "delta_correlation": 1.329
+      },
+      {
+        "residue_i": 110,
+        "residue_j": 166,
+        "delta_correlation": 1.315
+      },
+      {
+        "residue_i": 75,
+        "residue_j": 124,
+        "delta_correlation": 1.301
+      },
+      {
+        "residue_i": 52,
+        "residue_j": 141,
+        "delta_correlation": 1.3
+      }
+    ]
+  }
+}
+---
+{
+  "timestamp": "2026-12-18, Time 19:54:39",
+  "analysis_type": "DCCM_Difference",
+  "statistics": {
+    "n_residues_aligned": 292,
+    "mean_abs_delta": 0.373,
+    "max_delta": 1.464,
+    "min_delta": -1.497,
+    "n_pairs_above_threshold": 50
+  },
+  "files": {
+    "reference_dccm_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63/analysis/dccm.csv",
+    "compare_dccm_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63_ATP_MG/analysis/dccm.csv",
+    "delta_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8iv63.csv",
+    "heatmap_file": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8iv63_heatmap.png"
+  },
+  "metadata": {
+    "reference_label": "Q8IV63 (Apo)",
+    "compare_label": "Q8IV63 (Holo)",
+    "diff_threshold": 0.3,
+    "top_changed_pairs": [
+      {
+        "residue_i": 35,
+        "residue_j": 134,
+        "delta_correlation": -1.497
+      },
+      {
+        "residue_i": 23,
+        "residue_j": 45,
+        "delta_correlation": 1.464
+      },
+      {
+        "residue_i": 1,
+        "residue_j": 47,
+        "delta_correlation": -1.418
+      },
+      {
+        "residue_i": 75,
+        "residue_j": 149,
+        "delta_correlation": 1.415
+      },
+      {
+        "residue_i": 97,
+        "residue_j": 192,
+        "delta_correlation": -1.399
+      },
+      {
+        "residue_i": 1,
+        "residue_j": 270,
+        "delta_correlation": 1.395
+      },
+      {
+        "residue_i": 47,
+        "residue_j": 272,
+        "delta_correlation": 1.379
+      },
+      {
+        "residue_i": 21,
+        "residue_j": 145,
+        "delta_correlation": -1.371
+      },
+      {
+        "residue_i": 100,
+        "residue_j": 145,
+        "delta_correlation": 1.365
+      },
+      {
+        "residue_i": 34,
+        "residue_j": 45,
+        "delta_correlation": 1.359
+      }
+    ]
+  }
+}
+---
+{
+  "timestamp": "2026-12-18, Time 19:54:41",
+  "analysis_type": "DCCM_Difference",
+  "statistics": {
+    "n_residues_aligned": 276,
+    "mean_abs_delta": 0.434,
+    "max_delta": 1.789,
+    "min_delta": -1.785,
+    "n_pairs_above_threshold": 50
+  },
+  "files": {
+    "reference_dccm_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16/analysis/dccm.csv",
+    "compare_dccm_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16_ATP_MG/analysis/dccm_holo.csv",
+    "delta_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8nb16.csv",
+    "heatmap_file": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8nb16_heatmap.png"
+  },
+  "metadata": {
+    "reference_label": "Q8NB16 (Apo)",
+    "compare_label": "Q8NB16 (Holo)",
+    "diff_threshold": 0.3,
+    "top_changed_pairs": [
+      {
+        "residue_i": 14,
+        "residue_j": 170,
+        "delta_correlation": 1.789
+      },
+      {
+        "residue_i": 14,
+        "residue_j": 45,
+        "delta_correlation": -1.785
+      },
+      {
+        "residue_i": 173,
+        "residue_j": 248,
+        "delta_correlation": -1.757
+      },
+      {
+        "residue_i": 156,
+        "residue_j": 190,
+        "delta_correlation": -1.748
+      },
+      {
+        "residue_i": 156,
+        "residue_j": 191,
+        "delta_correlation": -1.728
+      },
+      {
+        "residue_i": 114,
+        "residue_j": 162,
+        "delta_correlation": -1.726
+      },
+      {
+        "residue_i": 14,
+        "residue_j": 46,
+        "delta_correlation": -1.724
+      },
+      {
+        "residue_i": 156,
+        "residue_j": 192,
+        "delta_correlation": -1.706
+      },
+      {
+        "residue_i": 149,
+        "residue_j": 173,
+        "delta_correlation": 1.705
+      },
+      {
+        "residue_i": 156,
+        "residue_j": 189,
+        "delta_correlation": -1.695
+      }
+    ]
+  }
+}
+---
+{
+  "timestamp": "2026-12-18, Time 19:54:42",
+  "analysis_type": "DCCM_Difference",
+  "statistics": {
+    "n_residues_aligned": 255,
+    "mean_abs_delta": 0.439,
+    "max_delta": 1.717,
+    "min_delta": -1.791,
+    "n_pairs_above_threshold": 50
+  },
+  "files": {
+    "reference_dccm_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42/analysis/dccm.csv",
+    "compare_dccm_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42_ATP_MG/analysis/dccm.csv",
+    "delta_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8wz42.csv",
+    "heatmap_file": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8wz42_heatmap.png",
+    "plot": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8wz42.png"
+  },
+  "metadata": {
+    "reference_label": "Q8WZ42 (Apo)",
+    "compare_label": "Q8WZ42 (Holo)",
+    "diff_threshold": 0.3,
+    "top_changed_pairs": [
+      {
+        "residue_i": 131,
+        "residue_j": 136,
+        "delta_correlation": -1.791
+      },
+      {
+        "residue_i": 2,
+        "residue_j": 186,
+        "delta_correlation": -1.745
+      },
+      {
+        "residue_i": 55,
+        "residue_j": 146,
+        "delta_correlation": 1.717
+      },
+      {
+        "residue_i": 55,
+        "residue_j": 147,
+        "delta_correlation": 1.715
+      },
+      {
+        "residue_i": 12,
+        "residue_j": 72,
+        "delta_correlation": 1.708
+      },
+      {
+        "residue_i": 51,
+        "residue_j": 179,
+        "delta_correlation": 1.685
+      },
+      {
+        "residue_i": 16,
+        "residue_j": 72,
+        "delta_correlation": 1.677
+      },
+      {
+        "residue_i": 88,
+        "residue_j": 133,
+        "delta_correlation": -1.674
+      },
+      {
+        "residue_i": 28,
+        "residue_j": 31,
+        "delta_correlation": 1.671
+      },
+      {
+        "residue_i": 100,
+        "residue_j": 195,
+        "delta_correlation": 1.669
+      }
+    ]
+  }
+}
+---
+{
+  "timestamp": "2026-12-18, Time 19:54:42",
+  "analysis_type": "Combined_DCCM_Apo_Holo",
+  "statistics": {
+    "n_pairs": 4,
+    "n_plots": 4
+  },
+  "files": {
+    "per_protein_dccm_plots": [
+      "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_p21860_panels.png",
+      "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8iv63_panels.png",
+      "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8nb16_panels.png",
+      "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8wz42_panels.png"
+    ]
+  },
+  "metadata": {
+    "pairs": [
+      {
+        "protein_id": "p21860",
+        "protein_display": "P21860",
+        "apo_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860",
+        "apo_label": "p21860",
+        "holo_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860_ATP_MG",
+        "holo_label": "p21860_ATP_MG",
+        "apo_legend": "P21860 (Apo)",
+        "holo_legend": "P21860 (Holo)"
+      },
+      {
+        "protein_id": "q8iv63",
+        "protein_display": "Q8IV63",
+        "apo_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63",
+        "apo_label": "q8iv63",
+        "holo_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8iv63_ATP_MG",
+        "holo_label": "q8iv63_ATP_MG",
+        "apo_legend": "Q8IV63 (Apo)",
+        "holo_legend": "Q8IV63 (Holo)"
+      },
+      {
+        "protein_id": "q8nb16",
+        "protein_display": "Q8NB16",
+        "apo_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16",
+        "apo_label": "q8nb16",
+        "holo_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8nb16_ATP_MG",
+        "holo_label": "q8nb16_ATP_MG",
+        "apo_legend": "Q8NB16 (Apo)",
+        "holo_legend": "Q8NB16 (Holo)"
+      },
+      {
+        "protein_id": "q8wz42",
+        "protein_display": "Q8WZ42",
+        "apo_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42",
+        "apo_label": "q8wz42",
+        "holo_dir": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/q8wz42_ATP_MG",
+        "holo_label": "q8wz42_ATP_MG",
+        "apo_legend": "Q8WZ42 (Apo)",
+        "holo_legend": "Q8WZ42 (Holo)"
+      }
+    ],
+    "results": [
+      {
+        "protein_id": "p21860",
+        "success": true,
+        "output_files": {
+          "delta_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_p21860.csv",
+          "panels": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_p21860_panels.png",
+          "heatmap": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_p21860_heatmap.png"
+        },
+        "mean_abs_delta": 0.348
+      },
+      {
+        "protein_id": "q8iv63",
+        "success": true,
+        "output_files": {
+          "delta_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8iv63.csv",
+          "panels": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8iv63_panels.png",
+          "heatmap": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8iv63_heatmap.png"
+        },
+        "mean_abs_delta": 0.373
+      },
+      {
+        "protein_id": "q8nb16",
+        "success": true,
+        "output_files": {
+          "delta_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8nb16.csv",
+          "panels": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8nb16_panels.png",
+          "heatmap": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8nb16_heatmap.png"
+        },
+        "mean_abs_delta": 0.434
+      },
+      {
+        "protein_id": "q8wz42",
+        "success": true,
+        "output_files": {
+          "delta_csv": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8wz42.csv",
+          "panels": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8wz42_panels.png",
+          "heatmap": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/analysis/dccm_apo_holo_q8wz42_heatmap.png"
+        },
+        "mean_abs_delta": 0.439
+      }
+    ]
+  }
+}

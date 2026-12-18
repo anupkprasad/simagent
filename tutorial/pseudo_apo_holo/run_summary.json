@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-17T15:38:01",
+  "generated_at": "2026-12-18T15:03:23",
   "working_directory": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo",
   "mode": "multi_simulation",
   "goal": "I want to study the effect of ATP binding on protein dynamics for these four\nPDBs \u2014 p21860.pdb, q8iv63.pdb, q8nb16.pdb, and q8wz42.pdb \u2014 which are available\nin the current working directory. Each PDB has protein + ATP + Mg.\n\nPlease preprocess and set up MD simulations for 1 ns for all PDBs with two\ncomponent cases per structure:\n  1. Protein only (apo)\n  2. Protein + ATP + Mg (holo)\nfor a total of eight simulations. Once setups are done, submit the jobs to HPC.\n\nThe proteins are human pseudokinases (UniProt id : name):\n  p21860: ERBB3, q8iv63: VRK3, q8nb16: MLKL, q8wz42: TITIN.\n\nForce field AMBER99SB-ILDN, TIP3P water, 310 K, 1 bar, 0.15 M NaCl.\n\nFor each system compute:\n  (1) backbone RMSD over time,\n  (2) per-residue RMSF (and an RMSF bar plot near the active-site region,\n      residues 150\u2013200 when present),\n  (3) radius of gyration,\n  (4) COM distance between bound ATP and the catalytic pocket (pocket =\n      protein atoms within 5 \u00c5 of ATP at frame 0) for holo systems,\n  (5) C\u03b1 DCCM, including apo vs holo DCCM differences where both cases exist,\n  (6) DSSP time evolution for the whole protein and the active-site region\n      (residues 150\u2013200 when present).\n\nAfter per-simulation analysis, generate comparative overlay plots and\nstatistical tables across all systems. In the reporter, retrieve relevant\nliterature for each named protein focusing on activation-loop conformations,\nallosteric regulation, and MD or experimental dynamics, and correlate the\nsimulation findings with that literature in the final report.",
@@ -28,6 +28,21 @@
     "snapshots_recorded": 8
   },
   "simulations": [
+    {
+      "label": "p21860",
+      "status": "success",
+      "health": "healthy",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "working_directory": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860",
+      "job_id": null,
+      "job_status": null,
+      "topology": null,
+      "trajectory_path": null,
+      "errors": [],
+      "warnings": []
+    },
     {
       "label": "p21860_ATP_MG",
       "status": "success",
@@ -132,21 +147,6 @@
       "trajectory_path": null,
       "errors": [],
       "warnings": []
-    },
-    {
-      "label": "p21860",
-      "status": "success",
-      "health": "healthy",
-      "success": true,
-      "skipped": false,
-      "skip_reason": null,
-      "working_directory": "/home/akp66103/workspace/simagent/tutorial/pseudo_apo_holo/p21860",
-      "job_id": null,
-      "job_status": null,
-      "topology": null,
-      "trajectory_path": null,
-      "errors": [],
-      "warnings": []
     }
   ],
   "combined_analysis_dir": null,
@@ -166,24 +166,6 @@
     "analysis_recipe": {
       "steps": [
         {
-          "name": "Per-residue RMSF",
-          "tool_name": "calculate_rmsf",
-          "description": "",
-          "tool_params": {
-            "output_file": "rmsf.dat"
-          },
-          "reason": "Soft pin from requested metrics"
-        },
-        {
-          "name": "Backbone RMSD",
-          "tool_name": "calculate_rmsd",
-          "description": "",
-          "tool_params": {
-            "output_file": "rmsd.dat"
-          },
-          "reason": "Soft pin from requested metrics"
-        },
-        {
           "name": "Radius of gyration",
           "tool_name": "calculate_radius_of_gyration",
           "description": "",
@@ -198,6 +180,24 @@
           "description": "",
           "tool_params": {
             "output_file": "dccm.dat"
+          },
+          "reason": "Soft pin from requested metrics"
+        },
+        {
+          "name": "Per-residue RMSF",
+          "tool_name": "calculate_rmsf",
+          "description": "",
+          "tool_params": {
+            "output_file": "rmsf.dat"
+          },
+          "reason": "Soft pin from requested metrics"
+        },
+        {
+          "name": "Backbone RMSD",
+          "tool_name": "calculate_rmsd",
+          "description": "",
+          "tool_params": {
+            "output_file": "rmsd.dat"
           },
           "reason": "Soft pin from requested metrics"
         }
@@ -241,16 +241,16 @@
       "min_complete_fraction": 0.85
     },
     "pin_tools": [
-      "calculate_rmsf",
-      "calculate_rmsd",
       "calculate_radius_of_gyration",
-      "calculate_dccm"
+      "calculate_dccm",
+      "calculate_rmsf",
+      "calculate_rmsd"
     ],
     "required_calculations": [
-      "calculate_rmsf",
-      "calculate_rmsd",
       "calculate_radius_of_gyration",
-      "calculate_dccm"
+      "calculate_dccm",
+      "calculate_rmsf",
+      "calculate_rmsd"
     ],
     "pin_pre_tools": [],
     "required_shared_setup": [],

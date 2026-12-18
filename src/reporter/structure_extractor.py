@@ -504,9 +504,16 @@ def identify_important_timepoints(
                         candidates[round(float(t[-1]), 1)] = "End"
                         rmsd_found = True
 
-        # Ligand–pocket COM distance (per-simulation holo metric)
-        if ("COM" in atype and "DISTANCE" in atype) or "LIGAND_POCKET" in atype:
-            dat_path = (
+        # Ligand–pocket COM distance (per-simulation holo metric).
+        # A generic COM-distance file can be a different measurement, so the
+        # pocket label is taken only from the ligand-pocket series.
+        pocket_file = base / "analysis" / "ligand_pocket_distance.csv"
+        if not pocket_file.is_file():
+            pocket_file = base / "ligand_pocket_distance.csv"
+        if "LIGAND_POCKET" in atype or (
+            pocket_file.is_file() and "COM" in atype and "DISTANCE" in atype
+        ):
+            dat_path = str(pocket_file) if pocket_file.is_file() else (
                 files.get("data")
                 or files.get("csv")
                 or files.get("output")

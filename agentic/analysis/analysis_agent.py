@@ -2719,6 +2719,13 @@ Return ONLY JSON:
                 label_name_map=_name_map_a or None,
                 user_goal=_goal_text or None,
             )
+            try:
+                from src.analysis.window_outputs import ensure_window_outputs
+
+                for sim_dir in sim_dirs:
+                    ensure_window_outputs(sim_dir, _goal_text or "")
+            except Exception as window_exc:
+                logger.warning("Combined residue-window outputs were not completed: %s", window_exc)
 
             combined_plan_text = (
                 (state.get("combined_analysis_plan") or "")
@@ -4679,6 +4686,28 @@ Return ONLY JSON:
             
             # Step 2: Execute plan using tool executor
             result = self._execute_analysis_plan(agent_input, plan, state)
+            if not self._is_combined_analysis_phase(state):
+                try:
+                    from src.analysis.window_outputs import ensure_window_outputs
+
+                    goal_text = " ".join(
+                        str(state.get(key) or "")
+                        for key in (
+                            "user_goal_original",
+                            "user_goal",
+                            "analysis_instructions",
+                        )
+                    )
+                    sim_root = state.get("working_directory") or ""
+                    if sim_root:
+                        written = ensure_window_outputs(sim_root, goal_text)
+                        if written:
+                            logger.info(
+                                "Wrote requested residue-window outputs: %s",
+                                ", ".join(Path(p).name for p in written),
+                            )
+                except Exception as window_exc:
+                    logger.warning("Residue-window outputs were not completed: %s", window_exc)
             
             # Step 3: Register created files in file_registry
             file_registry = state.get("file_registry", {})
